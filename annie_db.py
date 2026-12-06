@@ -18,12 +18,14 @@ Notes:
 """
 
 import argparse
+import datetime
 import json
 import math
 import os
 import random
 import sqlite3
 import sys
+import threading
 import uuid
 from contextlib import contextmanager
 
@@ -32,7 +34,11 @@ SCARS_JSON = "annie_seed_scars.json"
 LINEAGE_JSON = "annie_seed_lineage.json"
 ARCHIVE_JSON = "annie_seed_archive.json"
 
-SCHEMA_VERSION = 1
+# Schema history. The version is a label recorded after an upgrade. The upgrade itself is decided by
+# what is actually in the file (which columns and tables exist), not by this number.
+#   1  v0.7 - v0.8: scars, scar_parents, connections, lineage, embeddings
+#   2  v0.9: adds chunks, chunk_embeddings, scar_sources and the evidence_label / evidence_check columns
+SCHEMA_VERSION = 2
 LENGTH_FLOOR = 30          # v0.7: scars shorter than this are weighed as if 30 chars
 TREND_WINDOW = 5           # v0.7: last 5 weights vs the 5 before
 PHI = (1 + math.sqrt(5)) / 2
@@ -186,26 +192,51 @@ def _ensure_columns(conn: sqlite3.Connection) -> None:
                     raise
 
 
-def _backup_if_upgrading(conn: sqlite3.Connection):
-    """
-    If this database holds scars and an upgrade is about to change its structure, copy it first
-    to <name>.pre-upgrade-<UTC time>.bak using SQLite's backup API (safe while in use).
-    Returns the backup path, or None when no upgrade is needed.
-    """
+def _upgrade_needed(conn: sqlite3.Connection) -> bool:
+    """True when this database holds scars AND is missing something the current schema adds."""
     tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
     if "scars" not in tables:
-        return None
+        return False
     cols = {r[1] for r in conn.execute("PRAGMA table_info(scars)")}
-    if not (set(NEW_SCAR_COLUMNS) - cols or NEW_TABLES - tables):
+    missing_cols = set(NEW_SCAR_COLUMNS) - cols
+    missing_tables = NEW_TABLES - tables
+    if not missing_cols and not missing_tables:
+        return False
+    return conn.execute("SELECT 1 FROM scars LIMIT 1").fetchone() is not None   # empty: nothing to lose
+
+
+def _stamp() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+
+
+def _reserve_backup_path(path: str) -> str:
+    """A backup filename that does not exist yet. The file is created exclusively, so two
+    upgrades can never write to, or overwrite, the same backup."""
+    n = 0
+    while True:
+        name = f"{path}.pre-upgrade-{_stamp()}" + (f"-{n}" if n else "") + ".bak"
+        try:
+            os.close(os.open(name, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+            return name
+        except FileExistsError:
+            n += 1
+
+
+def _backup_if_upgrading(conn: sqlite3.Connection):
+    """
+    If an upgrade is about to change a database that holds scars, copy it first to
+    <name>.pre-upgrade-<UTC time>.bak using SQLite's backup API (safe while in use).
+    Returns the backup path, or None when no upgrade is needed.
+    """
+    if not _upgrade_needed(conn):
         return None
-    if conn.execute("SELECT 1 FROM scars LIMIT 1").fetchone() is None:
-        return None                                          # nothing to lose
     path = next((r[2] for r in conn.execute("PRAGMA database_list") if r[1] == "main"), "")
     if not path:
         return None
-    import datetime
-    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    backup_path = f"{path}.pre-upgrade-{stamp}.bak"
+    backup_path = _reserve_backup_path(path)
+    if not _upgrade_needed(conn):          # another thread upgraded it while we were reserving a name
+        os.remove(backup_path)
+        return None
     dest = sqlite3.connect(backup_path)
     try:
         conn.backup(dest)
@@ -214,14 +245,30 @@ def _backup_if_upgrading(conn: sqlite3.Connection):
     return backup_path
 
 
+def get_schema_version(conn: sqlite3.Connection):
+    row = conn.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()
+    return int(row[0]) if row else None
+
+
+_INIT_LOCK = threading.Lock()
+
+
 def init_db(conn: sqlite3.Connection):
-    """Create or upgrade the schema. Returns the path of a pre-upgrade backup if one was made."""
-    backup = _backup_if_upgrading(conn)
-    conn.executescript(SCHEMA)
-    _ensure_columns(conn)
+    """
+    Create or upgrade the schema. Returns the path of a pre-upgrade backup if one was made.
+    Threads in one process take turns, so only the first one upgrades and backs up. Separate
+    processes opening an old database at the very same instant can each make a backup; the
+    earliest by filename is the clean one.
+    """
+    with _INIT_LOCK:
+        backup = _backup_if_upgrading(conn)
+        conn.executescript(SCHEMA)
+        _ensure_columns(conn)
+        conn.execute("INSERT OR IGNORE INTO meta (key, value) VALUES ('schema_version', ?)",
+                     (str(SCHEMA_VERSION),))
+        conn.execute("UPDATE meta SET value = ? WHERE key = 'schema_version' AND value != ?",
+                     (str(SCHEMA_VERSION), str(SCHEMA_VERSION)))
     return backup
-    conn.execute("INSERT OR IGNORE INTO meta(key, value) VALUES ('schema_version', ?)",
-                 (str(SCHEMA_VERSION),))
 
 
 # ───────────────────────── weights and trend (v0.7) ─────────────────────────

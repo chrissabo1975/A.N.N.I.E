@@ -826,6 +826,37 @@ def run_llm_with_evidence(chunk: str, ctx: str = None):
     return call_llm(chunk, system_prompt=PASS2_PROMPT, context=ctx, extra=extra), retrieved
 
 
+def log_cycle(generation, source, domain, chunk, parsed, scar, tension_index, retrieved):
+    """Append the full text of a cycle to <database name>_cycles.log. Never lets a logging problem
+    break a cycle. Only the scar, tension, and weight are kept in the database, so this log is the
+    only complete record of what the model said."""
+    try:
+        import datetime as _dt
+        path = os.path.splitext(DB_PATH)[0] + "_cycles.log"
+        lines = [
+            f"=== {_dt.datetime.now(_dt.timezone.utc).isoformat(timespec='seconds')} | Gen {generation} | "
+            f"Scar {scar['seq_id']} | domain {domain} | source {source} ===",
+            f"INPUT: {chunk}",
+            f"SPLIT: {parsed.get('split', '')}",
+            f"TENSION: {parsed.get('tension', '')}",
+            f"FAILED MERGE: {parsed.get('failed_merge', '')}",
+            f"SCAR: {scar['content']}",
+            f"TENSION_INDEX: {tension_index:.2f} | WEIGHT: {scar['weight']:.4f}",
+            f"ANCHOR: {parsed.get('tension_anchor', '')}",
+            f"DECAY: {parsed.get('decay', '')}",
+            f"CONCLUSION: {parsed.get('conclusion', '')}",
+            f"QUESTION: {parsed.get('question', '')}",
+        ]
+        if parsed.get("evidence_check"):
+            lines.append(f"EVIDENCE [{parsed.get('evidence_label') or '?'}]: {parsed['evidence_check']}")
+        if retrieved:
+            lines.append("RETRIEVED: " + ", ".join(f"RAG {c['chunk_no']} ({c['score']:.2f})" for c in retrieved))
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n\n")
+    except Exception as ex:
+        print(f"[LOG] Could not write the cycle log: {ex}")
+
+
 def run_cycle_on_chunk(chunk: str, generation: int,
                         parent_scar_ids: list = None,
                         source: str = "user",
@@ -890,20 +921,21 @@ def run_cycle_on_chunk(chunk: str, generation: int,
     print(f"PRIME MOVE — Gen {generation} [{source.upper()}]")
     print(f"{'═' * 50}")
     if parsed.get("evidence_check"):
-        print(f"EVIDENCE:     [{parsed.get('evidence_label') or '?'}] {parsed['evidence_check'][:160]}")
-    print(f"SPLIT:        {parsed.get('split','')[:100]}")
-    print(f"TENSION:      {parsed.get('tension','')[:100]}")
-    print(f"FAILED MERGE: {parsed.get('failed_merge','')[:100]}")
+        print(f"EVIDENCE:     [{parsed.get('evidence_label') or '?'}] {parsed['evidence_check']}")
+    print(f"SPLIT:        {parsed.get('split','')}")
+    print(f"TENSION:      {parsed.get('tension','')}")
+    print(f"FAILED MERGE: {parsed.get('failed_merge','')}")
     print(f"SCAR [{scar['seq_id']}]:    {scar_text}")
     print(f"TENSION:      {tension_index:.2f} | WEIGHT: {scar['weight']:.4f}")
     if parsed.get("tension_anchor"):
-        print(f"ANCHOR:       {parsed['tension_anchor'][:100]}")
-    print(f"DECAY:        {parsed.get('decay','')[:100]}")
+        print(f"ANCHOR:       {parsed['tension_anchor']}")
+    print(f"DECAY:        {parsed.get('decay','')}")
     if parsed.get('conclusion'):
         print(f"\nCONCLUSION: {parsed.get('conclusion','')}")
     if parsed.get('question'):
         print(f"QUESTION:   {parsed.get('question','')}")
     print(f"{'═' * 50}")
+    log_cycle(generation, source, domain, chunk, parsed, scar, tension_index, retrieved)
 
     return scar
 

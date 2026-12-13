@@ -1,176 +1,193 @@
-Annie Seed v0.6 — Prime Move Generative Engine
+## A.N.N.I.E. v0.9
 
-A self‑seeding, memory‑driven structural scaffold with short‑term + associative memory and reverse pruning.
+ANNIE is an experimental memory architecture inspired by the idea that not all experiences deserve the same level of processing.
 
----
+Instead of treating memory as a filing cabinet that stores everything equally, ANNIE attempts to identify meaningful tensions within experience and compress them into durable memory objects called **scars**.
 
-What It Is
+A scar is not a summary, note, or fact. A scar is a compressed representation of an unresolved distinction or conflict that may remain useful across many future situations.
 
-Annie is a lightweight cognitive scaffold that:
+Examples:
 
-· Runs the Prime Move cycle (Split → Tension → Failed Merge → Scar → Decay) on any input
-· Stores structural scars in a persistent JSON log
-· Uses short‑term memory (last 5 scars — always present) for continuity
-· Uses associative memory via spreading activation for context‑driven retrieval
-· Runs autonomously via heartbeat
-· Prunes redundant scar clusters into meta‑scars via reverse‑cycle compression
-· Is model‑agnostic — works with Claude, GPT, Gemini, or local models
-· Is auditable — every scar and connection is logged and traceable
+- "My hand needs a break but rent is due."
+  - Scar: *The hand is spent to keep the roof.*
 
----
+- "I want my friend to review the code, but I'm afraid it isn't ready."
+  - Scar: *Shown early, it embarrasses; shown late, it's blind.*
 
-What It Solves
-
-| Problem | How Annie Solves It |
-| :--- | :--- | :--- |
-| Hallucinations / drift | The Prime Move constrains output to a fixed structural frame |
-| No memory | Persistent scar log + STM + associative network |
-| Context‑blind retrieval | Spreading activation retrieves based on current input |
-| No growth | The system evolves over time — scars accumulate and connect |
-| No autonomy | Heartbeat runs cycles without user input |
-| Memory bloat | Reverse pruning compresses redundant clusters into meta‑scars |
+The goal is not to preserve every detail, but to preserve the structural lessons that survive compression.
 
 ---
 
-Key Features (v0.6)
+# Core Architecture
 
-· Prime Move Filter — Structural constraint on any LLM output
-· Short‑Term Memory (STM) — Last 5 scars always injected for continuity
-· Associative Network — Scars connected by similarity, recency, lineage, and co‑activation
-· Spreading Activation — Context‑driven retrieval
-· Reverse Pruning — Compresses low‑weight scar clusters into meta‑scars
-· Archive System — Compressed scars are archived — nothing is deleted
-· Heartbeat — Autonomous cycles on a timer (background thread)
-· Self‑Seeding — Each heartbeat seeds from the highest‑activation scar
-· Phi Tracking — Converges toward φ (golden ratio)
-· Lineage — Parent‑child relationships are stored and viewable
-· Network View — Inspect connections for any scar
-· Domain Tracking — Scars are tagged by domain for targeted pruning
-· Conclusion + Question Output — Each scar includes a plain‑language summary and a follow‑up question
+ANNIE currently operates through several interacting layers:
 
----
+### 1. Input Layer
 
-How to Run
+Receives user observations, situations, questions, and experiences.
 
-1. Clone the repository:
+### 2. Scar Gate
 
-```bash
-git clone https://github.com/chrissabo1975/A.N.N.I.E.git
-cd A.N.N.I.E
+Determines whether an input contains enough structural tension to justify deeper processing.
+
+Examples:
+
+**Accepted**
+- competing obligations
+- conflicting goals
+- difficult decisions
+- unresolved dilemmas
+
+**Typically Declined**
+- simple facts
+- status updates
+- calendar events
+- neutral observations
+
+If insufficient tension is detected, the input can be stored as ordinary memory without scar formation.
+
+### 3. Prime Move Cycle
+
+When the gate opens, ANNIE applies the Prime Move reasoning cycle:
+
+```text
+Split
+↓
+Tension
+↓
+Failed Merge
+↓
+Scar
+↓
+Decay
 ```
 
-2. Set your API key:
+The cycle attempts to identify the central distinction, the competing requirements, why complete resolution fails, and the residual memory worth preserving.
 
-```bash
-export ANTHROPIC_API_KEY="your‑key‑here"
+### 4. Scar Memory
+
+Generated scars are stored as compact memory objects.
+
+Each scar contains:
+
+- text
+- tension index
+- weight
+- lineage
+- generation
+- domain information
+
+### 5. Associative Memory
+
+Scars can develop relationships with other scars.
+
+Inputs activate related scars through similarity and connection strength, allowing previous structural lessons to influence current reasoning.
+
+### 6. Retrieval Layer
+
+When details are needed, ANNIE can retrieve original information and supporting context.
+
+This allows a separation between:
+
+```text
+Facts
+and
+Meaning
 ```
 
-3. Install dependencies:
+The scar preserves the structural lesson.
 
-```bash
-pip install requests
-```
-
-4. Run Annie:
-
-```bash
-python3 annie_seed_v0_6.py
-```
+The retrieval layer preserves supporting details.
 
 ---
 
-Commands
+# Current Hypothesis
 
-| Command | What It Does |
-| :--- | :--- | :--- |
-| run | Run one Prime Move cycle on your input |
-| auto | Run an autonomous loop (scar feeds forward) |
-| heartbeat | Start autonomous cycles on a timer (background thread) |
-| stopbeat | Stop the heartbeat |
-| prune | Compress low‑weight clusters into meta‑scars |
-| prunestatus | Show pruning eligibility |
-| status | Show scar log, phi convergence, network summary, and memory context |
-| lineage | Show the scar lineage tree |
-| network [n] | Show connections for a specific scar |
-| exit | Quit Annie |
+ANNIE is an experiment in the idea that memory may function less like storage and more like selective processing.
+
+The architecture investigates whether:
+
+- meaningful tensions are better long-term memory objects than raw facts,
+- compressed structural lessons can be reused across domains,
+- memory benefits from choosing what deserves deep processing,
+- associative recall can support future reasoning.
+
+These are working hypotheses rather than proven claims.
 
 ---
 
-Example Session
+# Current Status
+
+ANNIE v0.9 includes:
+
+- Scar formation
+- Scar weighting
+- Lineage tracking
+- Associative memory connections
+- Retrieval support
+- Scar-gated processing
+- Persistent storage
+
+ANNIE should be considered an experimental research project exploring memory, compression, and structural reasoning rather than a production AI system
+
+# Usage
+
+ANNIE uses a persistent SQLite database to maintain memory across sessions.
+
+By default, scars, connections, lineage, and retrieval data are stored in a local database file.
+
+Example:
 
 ```bash
-> run
-Input text: what is color?
-Domain (enter for 'general'): physics
-
-[STM] Holding 5 recent scars in thread memory
-[NET] Seed: Scar 27 | Activated 3 associations
-
-[CYCLE] Gen 28 | Memory: 39 scars | Source: user
-SCAR [28]: "Color has no address."
-TENSION: 0.70 | WEIGHT: 0.2265
-
-CONCLUSION: Color is not a property of objects—it is an event between light and perception.
-QUESTION: If color is an event, where does it happen?
+export ANNIE_DB=annie.db
+python annie_seed_v0_9.py
 ```
+
+For testing:
 
 ```bash
-> heartbeat
-Interval in minutes: 10
-[HEARTBEAT] Started — autonomous cycle every 10 min
+export ANNIE_DB=test.db
+python annie_seed_v0_9.py
 ```
 
-```bash
-> status
-Active scars: 48
-Network edges: 1,247
-Heartbeat: RUNNING
-Phi ratio: 1.9204
-```
-
-```bash
-> prunestatus
-Eligible clusters: 1
-  'general': 5 scars, avg t=0.280
-```
-
-```bash
-> prune
-[PRUNE] Compressed 5 scars → Meta‑scar 49
-```
+Using separate databases allows different memory populations to be explored without affecting the primary ANNIE memory.
 
 ---
 
-What It Needs
+# Memory Persistence
 
-· Python 3.9+
-· requests library
-· API key for your LLM (Claude, GPT, etc.) OR local model via Ollama
-· Internet connection (for API calls) — optional if using local model
+ANNIE's memory is externalized rather than stored inside the model.
 
----
+The database stores:
 
-License
+- scars
+- tension scores
+- lineage information
+- associative links
+- retrieval chunks
+- metadata
 
-MIT — free to use, modify, share, and build on.
-
----
-
-Origin
-
-Built by Christopher Sabo, using G.E.N.I.E. (Generative Emergence and Navigation Insight Engine) — a structural diagnostic protocol for building scaffolds on any LLM.
+This allows memory to persist across sessions and continue evolving as new experiences are processed.
 
 ---
 
-Related Work
+# Project Status
 
-· Zenodo Record: https://zenodo.org/records/20456888
-· Substack: https://primemovetheory.substack.com/
+Current development focus:
 
----
+- Scar gating
+- Associative memory
+- Retrieval integration
+- Memory hierarchy experiments
 
-Citation
+Future directions being explored:
 
-If you use this work, please cite:
+- Object and action recognition layers
+- Intent-directed memory processing
+- Multi-layer memory hierarchy
+- Improved retrieval selection
 
-Sabo, C. (2026). Annie Seed v0.6: A Prime Move Generative Engine with Short‑Term Memory, Associative Retrieval, and Reverse Pruning. GitHub. https://github.com/chrissabo1975/A.N.N.I.E
+These are active research ideas and should not be considered completed features.
+
+> A core design principle of ANNIE is that not every observation deserves scar formation. Inputs may be stored as ordinary memory, processed into scars, or routed to retrieval depending on their structural characteristics.
+

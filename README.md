@@ -22,6 +22,30 @@ The goal is not to preserve every detail, but to preserve the structural lessons
 * **Local-First & Zero-Bloat:** Runs on a single WAL-mode SQLite database (`annie_seed.db`) with optional offline local embeddings (`sentence-transformers` or `Ollama`).
 * **Dual-Layer Memory (Gist vs. Verbatim):** Compressed conceptual **scars** live alongside a non-evicting **hot/cold RAG buffer** (`annie_rag.py`) with bi-temporal timestamps (`event_time` vs. `ingested_at`) to resolve conflicting facts.
 * **Two-Pass Self-Verification & Pruning:** Draft scars are tested against stored verbatim chunks before committing (`CONFIRMED` / `COMPLICATED` / `CONTRADICTED`), while clusters of weak scars periodically compress into higher-tension **meta-scars**.
+
+### Quick Trace: Gate & Cycle in Action
+
+```text
+> run
+Input text: The library closes at 9 PM.
+[NO SCAR] A plain statement of schedule; no competing requirements.
+
+> run
+Input text: I want my friend to review the code, but I'm afraid it isn't ready.
+[RAG] Pass 1: drafting a scar and a search question...
+[RAG] Pass 2: tightening against the evidence...
+══════════════════════════════════════════════════
+PRIME MOVE — Gen 12 [USER]
+══════════════════════════════════════════════════
+EVIDENCE:     [NONE] No stored notes contradict the draft.
+SPLIT:        Seeking external feedback vs. protecting premature work.
+TENSION:      Early review catches blind spots, but unpolished code risks reputation.
+FAILED MERGE: Waiting until perfection delays feedback until structural flaws are baked in.
+SCAR:    Shown early, it embarrasses; shown late, it's blind.
+TENSION:      0.60 | WEIGHT: 0.1516
+══════════════════════════════════════════════════
+```
+  
 # Core Architecture
 
 ANNIE currently operates through several interacting layers:

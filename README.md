@@ -17,7 +17,11 @@ Examples:
 The goal is not to preserve every detail, but to preserve the structural lessons that survive compression.
 
 ---
+### Under the Hood (v0.9)
 
+* **Local-First & Zero-Bloat:** Runs on a single WAL-mode SQLite database (`annie_seed.db`) with optional offline local embeddings (`sentence-transformers` or `Ollama`).
+* **Dual-Layer Memory (Gist vs. Verbatim):** Compressed conceptual **scars** live alongside a non-evicting **hot/cold RAG buffer** (`annie_rag.py`) with bi-temporal timestamps (`event_time` vs. `ingested_at`) to resolve conflicting facts.
+* **Two-Pass Self-Verification & Pruning:** Draft scars are tested against stored verbatim chunks before committing (`CONFIRMED` / `COMPLICATED` / `CONTRADICTED`), while clusters of weak scars periodically compress into higher-tension **meta-scars**.
 # Core Architecture
 
 ANNIE currently operates through several interacting layers:

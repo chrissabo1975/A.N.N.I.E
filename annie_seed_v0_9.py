@@ -101,7 +101,7 @@ TENSION_ANCHOR: [which anchor applies, and one clause on why]
 [One specific question this reasoning raises that is worth pursuing next]
 
 TENSION ANCHORS — choose exactly one level, no values in between:
-  0.2 — both requirements can mostly be met together; little real conflict.
+  0.2 — a real but slight conflict; both requirements can almost be met together.
   0.4 — both can be partly met; satisfying one costs the other a small amount.
   0.6 — one has to give; the compromise costs something real.
   0.8 — nearly mutually exclusive; satisfying one largely sacrifices the other.
@@ -158,6 +158,38 @@ EVIDENCE RULES (this is PASS 2):
 - If chunks conflict: the later EVENT date (when it was true) wins. A chunk's ingestion date is when Annie learned it, not when it was true, so it is only a weak guide for chunks with no event date. If you rely on it, say the ordering is uncertain.
 - If the chunks cannot be ordered (same date, or no usable dates), do NOT pick one. Say the conflict is unresolved. An unresolved conflict is a legitimate TENSION for the scar.
 """
+
+
+GATE_TEXT = """FIRST, decide whether this input contains a genuine conflict.
+
+A genuine conflict is two requirements, wishes, or obligations that the input itself states or clearly
+implies and that cannot both be fully met: a decision, a worry, a "but", a competing duty, a goal with an
+obstacle. One side may be only implied, so "I don't know if I should quit" counts.
+
+These do NOT count and must not be given a scar: a plain statement of fact, a time or schedule, a list,
+a description, a greeting, or a routine action. Every short sentence leaves out context and can be read
+more than one way. That is a property of language, not a conflict in the input. Do not build tension out
+of the sentence's wording.
+
+If there is no genuine conflict, output ONLY this and stop:
+
+### NO SCAR
+[One sentence: what the input is, and why it holds no competing requirements]
+
+Examples (not from any test):
+- "The library closes at 9." -> NO SCAR (a fact about a schedule; nothing competes).
+- "I have two sisters." -> NO SCAR (a plain fact).
+- "I want to move closer to my family but I would lose my job." -> a conflict; run the cycle.
+- "I should apologize, but I don't think I was wrong." -> a conflict; run the cycle.
+When unsure, ask whether a person reading it would feel torn or stuck. If not, NO SCAR.
+
+Otherwise continue:
+"""
+assert "Run a single Prime Move cycle on the given text.\n" in SYSTEM_PROMPT
+SYSTEM_PROMPT = SYSTEM_PROMPT.replace("Run a single Prime Move cycle on the given text.\n",
+                                      "Run a single Prime Move cycle on the given text.\n\n" + GATE_TEXT, 1)
+assert "Do NOT run the full cycle." in DRAFT_PROMPT
+DRAFT_PROMPT = DRAFT_PROMPT.replace("Do NOT run the full cycle.", GATE_TEXT + "\nDo NOT run the full cycle.", 1)
 
 
 # ══════════════════════════════════════════════════════════════
@@ -631,7 +663,7 @@ def parse_cycle_output(raw: str) -> dict:
     sections = {
         "split": "", "tension": "", "failed_merge": "",
         "scar": "", "decay": "", "tension_index": None, "tension_anchor": "",
-        "conclusion": "", "question": "", "evidence_check": "", "evidence_label": ""
+        "conclusion": "", "question": "", "evidence_check": "", "evidence_label": "", "no_scar": ""
     }
 
     current = None
@@ -812,6 +844,8 @@ def run_llm_with_evidence(chunk: str, ctx: str = None):
         ctx, _ = build_scar_context(chunk)
     print("[RAG] Pass 1: drafting a scar and a search question...")
     draft_raw = call_llm(chunk, system_prompt=DRAFT_PROMPT, context=ctx)
+    if draft_raw and re.search(r"^\s*#{2,3}\s*NO SCAR", draft_raw, re.I | re.M):
+        return draft_raw, []                      # declined at the draft stage: no second call
     draft = parse_draft(draft_raw) if draft_raw else None
     if not draft or not draft["query"] or not draft["draft_scar"]:
         print("[RAG] Draft pass gave no usable draft; running a single pass.")
@@ -826,7 +860,43 @@ def run_llm_with_evidence(chunk: str, ctx: str = None):
     return call_llm(chunk, system_prompt=PASS2_PROMPT, context=ctx, extra=extra), retrieved
 
 
-def log_cycle(generation, source, domain, chunk, parsed, scar, tension_index, retrieved):
+_last_outcome = {"declined": False, "reason": ""}
+
+
+def _append_log(lines):
+    """Append to <database name>_cycles.log. Never lets a logging problem break a cycle."""
+    try:
+        path = os.path.splitext(DB_PATH)[0] + "_cycles.log"
+        with open(path, "a", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n\n")
+    except Exception as ex:
+        print(f"[LOG] Could not write the cycle log: {ex}")
+
+
+def _stamp_utc():
+    import datetime as _dt
+    return _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
+
+
+def _seed_line(info):
+    if info and info.get("seed"):
+        return f"SEED: Scar {info['seed']['seq_id']} | activated {info.get('n_activated', 0)}"
+    return "SEED: none"
+
+
+def decline_input(chunk, reason, generation, source, domain, info):
+    """No genuine conflict: no scar is made. The input and the reason are kept for review."""
+    reason = (reason or "").strip() or "(no reason given)"
+    db.record_declined(get_conn(), chunk, reason, domain, source)
+    _last_outcome.update(declined=True, reason=reason)
+    print(f"\n[NO SCAR] {reason}")
+    print(f"{'═' * 50}")
+    _append_log([f"=== {_stamp_utc()} | Gen {generation} | DECLINED | domain {domain} | source {source} ===",
+                 f"INPUT: {chunk}", _seed_line(info), f"REASON: {reason}"])
+    return None
+
+
+def log_cycle(generation, source, domain, chunk, parsed, scar, tension_index, retrieved, info=None):
     """Append the full text of a cycle to <database name>_cycles.log. Never lets a logging problem
     break a cycle. Only the scar, tension, and weight are kept in the database, so this log is the
     only complete record of what the model said."""
@@ -837,6 +907,7 @@ def log_cycle(generation, source, domain, chunk, parsed, scar, tension_index, re
             f"=== {_dt.datetime.now(_dt.timezone.utc).isoformat(timespec='seconds')} | Gen {generation} | "
             f"Scar {scar['seq_id']} | domain {domain} | source {source} ===",
             f"INPUT: {chunk}",
+            _seed_line(info),
             f"SPLIT: {parsed.get('split', '')}",
             f"TENSION: {parsed.get('tension', '')}",
             f"FAILED MERGE: {parsed.get('failed_merge', '')}",
@@ -863,6 +934,7 @@ def run_cycle_on_chunk(chunk: str, generation: int,
                         domain: str = "general") -> Optional[dict]:
     chunk_id = str(uuid.uuid4())
     scars = load_scars()
+    _last_outcome.update(declined=False, reason="")
 
     # Show STM state
     stm = get_short_term_memory(scars, STM_SIZE)
@@ -883,6 +955,8 @@ def run_cycle_on_chunk(chunk: str, generation: int,
         return None
 
     parsed = parse_cycle_output(raw)
+    if parsed.get("no_scar") and not parsed.get("scar", "").strip():
+        return decline_input(chunk, parsed["no_scar"], generation, source, domain, info)
     scar_text = parsed.get("scar", "").strip() or "(no scar produced)"
     raw_tension = parsed.get("tension_index")
     if raw_tension is None:
@@ -935,7 +1009,7 @@ def run_cycle_on_chunk(chunk: str, generation: int,
     if parsed.get('question'):
         print(f"QUESTION:   {parsed.get('question','')}")
     print(f"{'═' * 50}")
-    log_cycle(generation, source, domain, chunk, parsed, scar, tension_index, retrieved)
+    log_cycle(generation, source, domain, chunk, parsed, scar, tension_index, retrieved, info)
 
     return scar
 
@@ -1290,6 +1364,11 @@ def show_status():
     tiers = dict(get_conn().execute("SELECT tier, COUNT(*) FROM chunks GROUP BY tier").fetchall())
     print(f"RAG layer:        {_rag().get_rag_mode(get_conn())} | "
           f"{tiers.get('hot', 0)} hot, {tiers.get('cold', 0)} cold chunks")
+    n_declined = db.count_declined(get_conn())
+    n_made = get_conn().execute("SELECT COUNT(*) FROM scars WHERE is_meta_scar = 0").fetchone()[0]
+    if n_declined:
+        print(f"Declined inputs:  {n_declined} of {n_declined + n_made} "
+              f"({n_declined / (n_declined + n_made):.0%}) made no scar. See `declined`.")
     labels = dict(get_conn().execute(
         "SELECT evidence_label, COUNT(*) FROM scars WHERE archived = 0 AND evidence_label IS NOT NULL "
         "GROUP BY evidence_label").fetchall())
@@ -1628,6 +1707,71 @@ def cmd_ragevalrun(path: str = "annie_rag_eval.json"):
     print("If a higher boost does not beat 0.00, leave ANNIE_RAG_HOT_BOOST unset.")
 
 
+def cmd_declined():
+    rows = db.list_declined(get_conn(), 20)
+    print(f"\n{'═' * 50}\nDECLINED INPUTS (latest 20). Check these for false negatives.\n{'═' * 50}")
+    if not rows:
+        print("None yet.")
+        return
+    for r in rows:
+        print(f"[{r['domain']}] {r['input'][:90]}")
+        print(f"      why: {r['reason']}")
+
+
+def cmd_batch(path: str):
+    """Run a file of labelled inputs, one per line as `label | text`, and summarize the outcomes."""
+    path = path.strip()
+    if not path:
+        print("[BATCH] Usage: batch <file>   (one input per line: label | text)")
+        return
+    try:
+        raw_lines = open(path, encoding="utf-8").read().splitlines()
+    except FileNotFoundError:
+        print(f"[BATCH] {path} not found.")
+        return
+    items = []
+    for ln in raw_lines:
+        s = ln.strip()
+        if not s or s.startswith("#"):
+            continue
+        if "|" not in s:
+            print(f"[BATCH] Skipping a line with no 'label | text': {s[:50]}")
+            continue
+        label, text = (x.strip() for x in s.split("|", 1))
+        if label and text:
+            items.append((label, text))
+    if not items:
+        print("[BATCH] No usable lines.")
+        return
+    print(f"[BATCH] {len(items)} inputs. Each needs at least one model call. Ctrl-C stops early.")
+    results = []
+    try:
+        for label, text in items:
+            scars = load_scars()
+            generation = max(s["generation"] for s in scars) + 1 if scars else 1
+            scar = run_cycle_on_chunk(text, generation, source="user", domain=label)
+            if scar:
+                results.append((label, "scar", scar["tension_index"], text))
+            elif _last_outcome["declined"]:
+                results.append((label, "declined", None, text))
+            else:
+                results.append((label, "failed", None, text))
+    except KeyboardInterrupt:
+        print("\n[BATCH] Stopped early.")
+    print(f"\n{'═' * 50}\nBATCH SUMMARY\n{'═' * 50}")
+    for i, (label, outcome, t, text) in enumerate(results, 1):
+        tension = f"{t:.1f}" if t is not None else " - "
+        print(f"{i:>2} {label:<8} {outcome:<9} {tension:>4}  {text[:52]}")
+    print()
+    for label in dict.fromkeys(r[0] for r in results):
+        rows = [r for r in results if r[0] == label]
+        made = [r[2] for r in rows if r[1] == "scar"]
+        mean = f" | mean tension of scars made {sum(made) / len(made):.2f}" if made else ""
+        failed = sum(r[1] == "failed" for r in rows)
+        print(f"{label}: {sum(r[1] == 'declined' for r in rows)} of {len(rows)} declined{mean}"
+              + (f" | {failed} failed (model error)" if failed else ""))
+
+
 if __name__ == "__main__":
     print("── ANNIE SEED v0.9 — PRIME MOVE GENERATIVE ENGINE ──")
     print("── STM + Associative Memory + Reverse Pruning ──")
@@ -1660,13 +1804,16 @@ if __name__ == "__main__":
     print("  sources n      — which chunks Scar n was tested against")
     print("  ragevalinit    — write a chunk-retrieval test template")
     print("  ragevalrun     — test retrieval, with and without a hot boost")
+    print("  declined       — inputs that got no scar (check for false negatives)")
+    print("  batch <file>   — run a file of `label | text` inputs and summarize")
     print("  trendtest      — shuffle test for the trend readout")
     print("  lineage        — lineage tree")
     print("  network [n]    — connections for Scar n")
     print("  exit           — quit\n")
 
     while True:
-        command = input("> ").strip().lower()
+        typed = input("> ").strip()
+        command = typed.lower()
 
         if command == "exit":
             heartbeat_active[0] = False
@@ -1757,6 +1904,12 @@ if __name__ == "__main__":
 
         elif command.startswith("ragmode"):
             cmd_ragmode(command[len("ragmode"):])
+
+        elif command == "declined":
+            cmd_declined()
+
+        elif command.startswith("batch"):
+            cmd_batch(typed[len("batch"):])      # the original capitalisation is kept for file names
 
         elif command.startswith("ragevalinit"):
             parts = command.split()

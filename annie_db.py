@@ -38,7 +38,8 @@ ARCHIVE_JSON = "annie_seed_archive.json"
 # what is actually in the file (which columns and tables exist), not by this number.
 #   1  v0.7 - v0.8: scars, scar_parents, connections, lineage, embeddings
 #   2  v0.9: adds chunks, chunk_embeddings, scar_sources and the evidence_label / evidence_check columns
-SCHEMA_VERSION = 2
+#   3  v0.9 + no-scar gate: adds declined_inputs
+SCHEMA_VERSION = 3
 LENGTH_FLOOR = 30          # v0.7: scars shorter than this are weighed as if 30 chars
 TREND_WINDOW = 5           # v0.7: last 5 weights vs the 5 before
 PHI = (1 + math.sqrt(5)) / 2
@@ -137,6 +138,16 @@ CREATE TABLE IF NOT EXISTS scar_sources (
     FOREIGN KEY (chunk_id) REFERENCES chunks(id) ON DELETE CASCADE
 );
 
+-- Inputs the engine declined to make a scar from (no genuine conflict). Kept so false negatives can be reviewed.
+CREATE TABLE IF NOT EXISTS declined_inputs (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    input      TEXT NOT NULL,
+    reason     TEXT,
+    domain     TEXT,
+    source     TEXT,
+    created_at TEXT DEFAULT (datetime('now'))
+);
+
 -- Reserved for the embeddings step. Unused until then.
 -- Vectors from different models are not comparable, so the model is part of the key.
 CREATE TABLE IF NOT EXISTS embeddings (
@@ -177,7 +188,7 @@ def tx(conn: sqlite3.Connection):
 NEW_SCAR_COLUMNS = {"evidence_label": "TEXT", "evidence_check": "TEXT"}
 
 
-NEW_TABLES = {"chunks", "chunk_embeddings", "scar_sources"}
+NEW_TABLES = {"chunks", "chunk_embeddings", "scar_sources", "declined_inputs"}
 
 
 def _ensure_columns(conn: sqlite3.Connection) -> None:
@@ -338,6 +349,23 @@ def trend_null(conn: sqlite3.Connection, n: int = 2000, seed: int = None) -> dic
     return {"ready": True, "n": n, "observed": observed,
             "shuffled_median": ratios[len(ratios) // 2],
             "frac_ge_observed": ge / n, "frac_near_phi": near / n}
+
+
+# ───────────────────────── declined inputs ─────────────────────────
+
+def record_declined(conn: sqlite3.Connection, input_text: str, reason: str, domain: str, source: str) -> None:
+    with tx(conn):
+        conn.execute("INSERT INTO declined_inputs (input, reason, domain, source) VALUES (?,?,?,?)",
+                     (input_text, reason, domain, source))
+
+
+def count_declined(conn: sqlite3.Connection) -> int:
+    return conn.execute("SELECT COUNT(*) FROM declined_inputs").fetchone()[0]
+
+
+def list_declined(conn: sqlite3.Connection, limit: int = 20) -> list:
+    return [dict(r) for r in conn.execute(
+        "SELECT * FROM declined_inputs ORDER BY id DESC LIMIT ?", (limit,))]
 
 
 # ───────────────────────── writing scars ─────────────────────────

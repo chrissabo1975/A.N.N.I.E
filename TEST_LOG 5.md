@@ -1,7 +1,7 @@
 # ANNIE v0.9: test log
 
 Each test lists its pass rule, written BEFORE the run, then the result. Single runs of a non-deterministic model on small
-sets: sanity checks, not benchmarks. Model: engine default (fill in if you set ANNIE_MODEL). Machine: MacBook (M4), Python 3.9.
+sets: sanity checks, not benchmarks. Model: engine default (annie v0 9). Machine: MacBook (M4), Python 3.9.
 
 ## 1. Baseline, before the no-scar gate
 - **Question:** does Annie invent conflict where there is none?

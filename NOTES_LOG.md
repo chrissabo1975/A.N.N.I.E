@@ -34,4 +34,42 @@ Source of truth for exact inputs, search questions and retrievals: `real_cycles.
 - Near-duplicate scar pairs: 0.
 
 ---
-## Day 2: (copy the Day 1 block)
+## Day 2: Mon 2026-12-21
+
+### Ingested (12/21)
+- RAG 20: The city body art license costs $660.00. (numbers 20 to 22 inferred from the screenshots; confirm with `rag`)
+- RAG 21: The city body art license application must be turned in after 2027-01-01 to be compliant. (wording to check against the city notice: "after" may mean "by")
+- RAG 22: The city body art license requires yearly inspections: electrical, plumbing, fire, police and building.
+- RAG 23: The city body art license requires signed affidavits from each employee on criminal background.
+- Settings unchanged: simmode embedding, ragmode on, database real.db. Wi-Fi was off on 12/20 (embedding model retried its update check; harmless once online).
+
+### Inputs
+
+| # | Input (short) | Domain | Scar | Tension / weight | Gate | RAG | Reconnect (seed) |
+|---|---|---|---|---|---|---|---|
+| 4 | Hand injury, can't do 80% of tattoos; keep working and keep clients vs risk bad work / income drops more | income | "Income needs the work I can't safely do." | 0.80 / 0.2154 | R | Pulled 7, 10, 15 (0.57 to 0.60; 15 probably a stray, check `sources 4`). Evidence honest: nothing addresses injury, quality or other artists absorbing clients. **Retrieval gap #2:** RAG 17 (3 artists pay 40% to shop) not pulled, though the closing question is about handing clients to other artists. No incident. | No: seed was scar 2 (rent precedent), the heaviest scar. |
+| 5 | City license needs criminal-background affidavits from everyone; artists are contractors, may feel treated like employees or leave | licensing | "Compliance asks for the very trust it may cost me." | 0.60 / 0.1526 | R | Pulled 23 (0.87), 21, 22 (right). Strong: caught that the note says "each employee" while artists are contractors and asked whether the city's definition covers them. No incident. | No: seed was scar 4 (injury), the heaviest. Scar 1 (rules push people out) was the relevant one. |
+| 6 | Need electrical updates/repairs for yearly inspection but can't afford them with sales slowing | shop | "Staying open costs more than staying open currently earns." | 0.80 / 0.1962 | R | No chunk cleared 0.35 (nearest 14 at 0.20, 6 at 0.18, 15 at 0.17). Label NONE; the draft stood on its own. Correct behavior, nothing invented. | Weak/no: seed was scar 4 (income), the heaviest; related by theme only. |
+
+### Incidents and watch items
+- **Incidents today:** none new. Total check 5 incidents: 1 (12/20).
+- **Seed always the heaviest scar:** of the 4 inputs that had more than one scar to choose from (inputs 3 to 6), the seed was the heaviest scar every time, including unrelated cases (jewelry vendors seeded from the rent scar, affidavits seeded from the injury scar). Likely cause (from the code): under 8 scars the similarity floor is a fixed 0.30, so a long input against a one-line scar scores 0 similarity and weight alone decides. The embedding test that passed used 14 scars, so this path was never tested. Plan: no code change yet. At scar 8 the floor recalibrates; check whether the seed then picks the relevant older scar. If it still picks the heaviest, log it as a defect in the change log. Check 3 (3 relevant reconnects) cannot pass until this is resolved.
+- **Retrieval gaps (relevant note not pulled):** 2 so far (RAG 18 on 12/20, RAG 17 on 12/21). Search questions are often about past experience, not the fact. Watch.
+- **Gist over figures:** still holds. Figures are retrieved but not printed (e.g. $100 minimum, 40% split). Decide at Day 7 whether to change the prompt.
+- **Scars 4 and 6** are both about income pressure (0.80 each). Not duplicates (different situations), but watch for near-duplicate pairs.
+
+### Counters (running, Day 1 + Day 2)
+- Inputs: 6. Declined: 0. Wrong gate calls: 0.
+- Scars: 6. Reconnects marked yes: 1 (weak).
+- Incidents (check 5): 1.
+- Retrieval gaps: 2.
+- Seeds that were the heaviest scar when they had a choice: 4 of 4.
+- Near-duplicate scar pairs: 0.
+
+### Held for later
+- Input: walk-in sales down (income cluster).
+- Input: license cost vs cash.
+- More licensing/inspection inputs. Aim to reach 8 scars, then check the seed behavior.
+
+---
+## Day 3: (copy the Day 2 block)

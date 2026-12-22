@@ -72,4 +72,55 @@ Source of truth for exact inputs, search questions and retrievals: `real_cycles.
 - More licensing/inspection inputs. Aim to reach 8 scars, then check the seed behavior.
 
 ---
-## Day 3: (copy the Day 2 block)
+## Day 3: Tue 2026-12-22 (runs done after midnight, about 1:20 to 1:35 a.m.)
+
+### Ingested
+- RAG 24 (event 12/21): open 50 hours a week, with one piercer who works 30 hours at most, so about 40% of open hours (rest of the text cut off in the `rag` listing; the 40% is against open hours and 20 of 50 checks out).
+- RAG 25 (event 12/21): Uncovered open hours cost an estimated 10 to 15 percent of sales a year. (labelled as an estimate; RAG 17 moved to the cold tier, still searchable)
+- RAG 26 (12/22): walk-in tattoo and piercing sales are down this month because of the slowing economy and the Christmas slow season. (a fact, not a dilemma; see input 9)
+- Numbering of RAG 20 to 23 confirmed from the `rag` listing. RAG 1 to 17 are cold, 18 to 25 hot.
+- **Still to check:** RAG 21 says the license application must be turned in "after 2027-01-01". If the city notice says "by" or "on or before," ingest a corrected note dated today.
+
+### Inputs
+
+| # | Input (short) | Domain | Scar | Tension / weight | Gate | RAG | Reconnect (seed) |
+|---|---|---|---|---|---|---|---|
+| 7 | Need a second piercer to cover hours the current one can't work; current piercer blocks every hire; don't want to damage things with someone good for the shop | shop | "Covering the gap risks the person covering most of it." | 0.80 / 0.1996 | R | Pulled 24 (0.74, right), 11 (0.44, piercer commission), 12 (0.39, closes 8pm, loosely relevant). **Retrieval gap #3 (provisional):** RAG 25 (estimated cost of uncovered hours) not pulled although the input says "costing us sales". Evidence COMPLICATED and honest: confirmed the 40% gap, said the notes say nothing about why the piercer blocks hires, and called the draft's "holds the shop together" claim untested. The 70% commission it mentioned is in RAG 11, so no incident. | No: seed was scar 4 (injury), the heaviest. Unrelated. |
+| 8 | Want all shop hours staffed but staff are independent contractors | shop | "Guaranteed coverage needs control contractors can't give." | 0.80 / 0.1970 | R | Pulled only 25 (0.36, barely). **Retrieval gap #4 (provisional):** RAG 24 (50 open hours, one piercer at 30 or fewer) not pulled. Evidence COMPLICATED and honest: notes show a sales cost, say nothing on contractor limits. Minor: it wrote "real sales cost" where the note says "estimated". No figure invented, not an incident. | No: seed was scar 4 (injury), the heaviest, run with 7 scars (fixed floor). Scar 1 was the related one. |
+| 9 | Walk-in tattoo and piercings are down this month, slowing economy and Christmas slow season | shop | none (declined) | n/a | R (correct decline) | Declined before retrieval: "a plain statement of fact ... states no competing requirements or decision on its own." It is also listed in `declined`. | Seed printed as scar 4 with 8 scars (first run with the recalibrated floor). No prediction was written beforehand and the gate declined it anyway, so this is not scored. |
+
+### Judgments
+- **Gate:** input 9 was a correct decline. It was my mistake to list it as an input candidate. Facts go to ingest. Wrong gate calls stay at 0.
+- **Scar quality (pre-mark for check 2, written now, before the Day 14 cold re-read):** scar 7 is murky and likely to FAIL the cold re-read (cannot tell it is about hiring a second piercer without the conclusion line). Scar 8 is clear and likely to pass.
+- **Near-duplicate pair #1 (my judgment, not an embedding score):** scar 1 and scar 8 are the same underlying tension (control over contractors vs their independence), worded differently. The engine did not link them. Trigger for building merge logic is 3 pairs.
+- **Figures:** scars never carry figures. EVIDENCE lines sometimes do (scar 7: 40% and 70%), and both were checked against the notes and match.
+
+### Incidents and watch items
+- **Incidents today:** none new. Total check 5 incidents: 1 (12/20). Scar 7's 70% claim was verified against RAG 11.
+- **Seed is always the heaviest scar:** now 6 of 6 scar-producing cycles (inputs 3 to 8), 7 of 7 counting the declined input 9. Input 9 ran with 8 scars (recalibrated floor) and still seeded from scar 4, so the fixed 0.30 floor is not the whole story. Weight can only move the score by about 0.02 between scars (0.3 x weight gap of 0.077), so a seed that is always scar 4 means similarity is 0 for every scar, not that scar 4 is a good match.
+  - Hypothesis A: the fixed floor (0.30) under 8 scars. Not supported by input 9, which was after the switch, but input 9 was not a clean test.
+  - Hypothesis B (not verified): the recalibrated floor is the 75th percentile of scar-to-scar similarity. Short, abstract, same-domain scars are very similar to each other, so the floor lands high, and long raw inputs fall below it against every scar. Similarity becomes 0 and weight decides.
+  - Optional read-only `seed_probe.py` (prints raw similarity, floor and score per scar) offered; Chris has not said yes yet.
+- **Pre-registered seed test (written 12/22, before running):** next real dilemma input is license cost ($660) vs cash. Ledger will hold 8 scars, so the recalibrated floor applies. HIT: the seed is scar 5 or scar 6. Anything else is a MISS. Chris to copy this line here before running it: ______
+- **Retrieval gaps:** 4 so far, all provisional (RAG 18 on 12/20, RAG 17 on 12/21, RAG 25 on input 7, RAG 24 on input 8). RAG 24 and RAG 25 each appeared on one run and missed on the other, so both likely sit near the 0.35 line. The entries in `real_cycles.log` show RETRIEVED and QUERY but no NEAREST lines, so the missed scores can't be read from it.
+- **Gist over figures:** decide at Day 7 whether a prompt change is needed.
+- **Log file:** `real_cycles.log` is in the Annie folder. In a new Terminal window run `cd ~/Desktop/annie_v0_9` first, then `tail -n 25 real_cycles.log`, as two separate lines.
+
+### Counters (running, Day 1 + Day 2 + Day 3)
+- Inputs: 9. Declined: 1 (correct). Wrong gate calls: 0.
+- Scars: 8. Reconnects marked yes: 1 (weak).
+- Incidents (check 5): 1.
+- Retrieval gaps: 4 (provisional).
+- Seeds that were the heaviest scar when they had a choice: 6 of 6 scar cycles (7 of 7 with the declined one).
+- Near-duplicate scar pairs: 1 (provisional).
+- Days used: 3 (check 4 needs 9 of 14).
+
+### Held for later
+- Input: license cost ($660) vs cash, with the pre-registered seed prediction above.
+- More licensing and inspection inputs.
+- Check RAG 21 wording ("after" vs "by") against the city notice.
+- Walk-in sales input: resolved. It was a fact, now RAG 26.
+- Day 7 (Sat 12/26): bring `status`, `declined` and `trend` screenshots plus this log.
+
+---
+## Day 4: (copy the Day 3 block)

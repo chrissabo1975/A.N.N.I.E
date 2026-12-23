@@ -123,4 +123,51 @@ Source of truth for exact inputs, search questions and retrievals: `real_cycles.
 - Day 7 (Sat 12/26): bring `status`, `declined` and `trend` screenshots plus this log.
 
 ---
-## Day 4: (copy the Day 3 block)
+## Day 4: Wed 2026-12-23 (runs done after midnight, about 1:00 to 1:30 a.m.)
+
+### Ingested
+- Nothing new reported today. (If something was ingested, add it here.)
+- Settings unchanged: simmode embedding, ragmode on, database real.db.
+- RAG 21 wording confirmed correct by Chris on 12/22 ("after 2027-01-01" is how the city states it).
+
+### Inputs
+
+| # | Input (short) | Domain | Scar | Tension / weight | Gate | RAG | Reconnect (seed) |
+|---|---|---|---|---|---|---|---|
+| 10 | Have to pay the city license fee soon to stay compliant but cash is tight; paying delays other bills, waiting risks non-compliance | not captured | "Protecting one obligation leaves another exposed." | 0.60 / 0.1534 | R | Pulled 21 (0.52), 20 (0.49), 22 (0.44), all right and well over the line. Evidence COMPLICATED and honest: read RAG 21 literally (filing opens after the new year), noted the fixed fee and yearly inspections, and its closing question asks for the actual deadline, since the note gives when the window opens and not when it closes. No incident. | **YES, pre-registered HIT.** Prediction (scar 5 or 6) written before the run; seed was scar 5 (licensing), not the heaviest. |
+| 11 | Walk-ins slow, tempted to lower minimum tattoo price, afraid it cheapens the work and can't raise it back | shop | "Filling the chair now may cheapen it later." | 0.60 / 0.1586 | R | Pulled 3 (0.62), 13 (0.59), 26 (0.58), all right. Evidence COMPLICATED. Watch item: it treated the economy and Christmas cause as confirmed, but that cause is Chris's own explanation stored in RAG 26, so his own opinion was echoed back as evidence. In the note, so not an incident. | Weak: seed was scar 4 (income), the heaviest. Scar 6 was the better candidate. |
+| 12 | Lease ends next November; renew, look for another location, or close completely; renewing keeps location and clients but can't tell if the shop will earn enough to cover rent | shop | "Keeping what earns means committing before knowing it will." | 0.60 / 0.1465 | R | Pulled 9 (0.40), 8 (0.38), right. Evidence COMPLICATED and honest: used the ORDER NOTE correctly (earlier-dated chunk gives lease end 2027-11-14, later gives rent 3800.00; both match RAG 9 and 8) and said nothing states the shop's earnings. **Borderline gap:** the booth-rent chunks (10, 16, 17) are the income side of rent coverage and did not come back; they don't state total earnings, so not counted as a full gap. | **YES, post hoc** (no prediction written): seed was scar 6 (rent vs earnings), on topic and not the heaviest. |
+
+### Judgments
+- **Pre-registered seed test (license vs cash, hit = scar 5 or 6): HIT.** Chance of landing on 5 or 6 among 8 scars is about 25%, so one hit is encouraging, not proof.
+- **Seed since the floor recalibrated (8+ scars):** 4 runs (declined input 9, then inputs 10, 11, 12) gave seeds scar 4, 5, 4, 6. Two of the four were not the heaviest scar, and both were on topic. Before recalibration the seed was the heaviest 6 of 6. This supports the fixed-floor explanation and weakens the "recalibrated floor lands too high" theory. Status: downgraded from defect to watch. No code change. The seed probe is not built; build it only if a later pre-registered test misses.
+- **Reconnects:** marked yes now total 3 (Day 1 weak, input 10 pre-registered, input 12 post hoc). On the log's count that is the 3 needed for check 3, but only one is clean. State all three qualities in the Day 14 verdict.
+- **Attributed feeling (new watch item, 1 occurrence, not a check 5 incident):** the scar 11 DECAY line says "whether closing is shameful or a failure." The input mentions closing ("or close completely") but nothing about shame or failure, so that feeling was supplied by the model. If it repeats, it is a Day 7 prompt-change candidate (one line: do not attribute feelings the user did not state).
+- **Figures in EVIDENCE lines:** 2027-11-14 and 3800.00 match the notes. No incident.
+- **Scar quality (pre-marks for check 2, written now):** scar 10 clear, likely pass. Scar 9 generic ("one obligation"), borderline. Scar 11 decent but abstract, borderline.
+- **Retrieval pattern:** scores ran 0.40 to 0.62, above earlier days. Inputs that use the notes' own words (license, minimum price, walk-ins) retrieve strongly. Abstract ones (contractors, hiring) barely clear 0.35.
+
+### Incidents and watch items
+- **Incidents today:** none new. Total check 5 incidents: 1 (12/20).
+- **Retrieval gaps:** 4 provisional (RAG 18, 17, 25, 24) plus 1 borderline (booth-rent chunks on input 12).
+- **Near-duplicates:** still 1 pair (scars 1 and 8). Watch: scars 6, 9 and 11 all concern fixed obligations vs uncertain cash, but they are different situations.
+- **Trend readout switched on at 10 scars:** Gen 10 recent/prior 1.0920, distance from 1.6180 = 0.5261; Gen 11 recent/prior 0.9649, distance 0.6531. Expected to be noise; run `trendtest` at Day 7 and Day 14.
+- **Real license deadline:** RAG 21 gives when the window opens, not the due date. When Chris learns the due date, ingest it as its own note.
+
+### Counters (running, Day 1 to Day 4)
+- Inputs: 12. Declined: 1 (correct). Wrong gate calls: 0.
+- Scars: 11. Reconnects marked yes: 3 (1 weak, 1 post hoc, 1 pre-registered).
+- Incidents (check 5): 1.
+- Retrieval gaps: 4 provisional + 1 borderline.
+- Seed was the heaviest scar: 6 of 6 before recalibration; 2 of 4 after.
+- Near-duplicate scar pairs: 1 (provisional).
+- Attributed-feeling watch: 1.
+- Days used: 4 (check 4 needs 9 of 14).
+
+### Held for later
+- Remaining licensing and inspection ideas (paste the wording of any unused ones).
+- Write a seed prediction in this log before each dilemma input from now on.
+- Day 7 (Sat 12/26): bring `status`, `declined` and `trend` screenshots plus this log; run `trendtest`.
+
+---
+## Day 5: (copy the Day 4 block)

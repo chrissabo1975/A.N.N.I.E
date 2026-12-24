@@ -1,0 +1,12 @@
+# Past real inputs (Days 3 to 5), for seed_probe.py. Format: label | text
+# @N = the ledger had scars 1..N when the input ran; =S = the seed Annie actually chose. The probe replays each
+# input against that ledger and checks that it reproduces the real seed.
+in7-piercer-hire @6 =4 | I need a second piercer to cover the hours my current one can't work, but my current piercer actively blocks every attempt to hire one. I don't want to damage things with someone who's good for the shop, but leaving so many open hours uncovered is costing us sales.
+in8-contractors @7 =4 | I want my all of my shops hours staffed but staff are independent contractors
+in9-walkins-down @8 =4 | walk-in tattoo and piercings are down this month, due to slowing economy and Christmas slow season.
+in10-license-cash @8 =5 | I have to pay the city license fee soon to stay compliant, but cash is tight right now. If I pay it, other bills have to wait. If I wait, I risk being out of compliance when the deadline hits.
+in11-min-price @9 =4 | Walk-ins are slow and I'm tempted to lower my minimum tattoo price to bring people in. But I'm afraid it teaches people my work is cheap and I won't be able to raise it back.
+in12-lease @10 =6 | my lease ends next November and I don't know weather to renew the lease, and look for another location, or close completely. Renewing keeps my location and clients, but I can't tell whether the shop will earn enough to keep covering rent.
+in13-window-washer @11 =4 | I want my storefront windows cleaned on a reliable schedule. My current window washer is cheaper but inconsistent. Another company is reliable but costs more. With sales slowing, the lower price is tempting.
+in14-front-doors @12 =4 | My health inspector and my fire marshal want opposite things from my front doors, and I need to be compliant with both.
+in15-mail @13 =13 | I keep getting mail meant for Northern Diesel, and my mail is being sent there. How can I address this with my mail carrier?

@@ -170,4 +170,76 @@ Source of truth for exact inputs, search questions and retrievals: `real_cycles.
 - Day 7 (Sat 12/26): bring `status`, `declined` and `trend` screenshots plus this log; run `trendtest`.
 
 ---
-## Day 5: (copy the Day 4 block)
+## Day 5: Thu 2026-12-24 (runs done after midnight, about 1:45 to 2:10 a.m.)
+
+### Ingested (7 chunks, interleaved with the runs, all dated 2026-12-23)
+- RAG 27 to 29 (window washer): current washer charges 20.00 per visit for both storefront windows; professional company charges 20.00 per window with a biweekly service contract; current washer is inconsistent with the cleaning schedule.
+- RAG 30 and 31 (doors, same date on purpose): health inspector requires one front door unlocked and the other locked, to limit outside air flow; fire marshal requires both front doors unlocked so people can exit in an emergency.
+- RAG 32 and 33 (mail): Northern Diesel, one street away, has the same street number as the shop (43755 Utica Rd); Needlework Tattoo Co is at 43755 Van Dyke.
+- Numbers 27, 28 and 30 inferred from the screenshots; confirm with `rag`.
+- Tooling added, engine unchanged: `seed_probe.py` and `probe_inputs.txt` (read-only, works on a copy of the database). Test file added: `tests/test_seed_probe.py` (15 of 15 test files pass).
+
+### Inputs
+
+| # | Input (short) | Domain | Scar | Tension / weight | Gate | RAG | Reconnect (seed) |
+|---|---|---|---|---|---|---|---|
+| 13 | Want storefront windows cleaned on a reliable schedule; current washer cheaper but inconsistent, other company reliable but costs more; slow sales make the lower price tempting | shop | "Dependability costs more than slow sales can spare." | 0.60 / 0.1519 | R | Pulled 29 (0.72), 27 (0.68), 28 (0.63): all three (prediction HIT). Evidence COMPLICATED. "Roughly double per visit" follows from $20 for both windows vs $20 per window, so derivable, not an incident. Useful catch: noticed the biweekly contract, so the choice is also about committing. Overstatement: called the company "reliable" as if the notes confirmed it; the notes give only the price and the contract. | No. Seed was scar 4, the heaviest. Pre-registered (scar 3, 6 or 9): MISS. |
+| 14 | Health inspector and fire marshal want opposite things from my front doors; need to be compliant with both | licensing | "One door cannot obey two opposing rules." | **1.00** / 0.2693 | R | Pulled 30 (0.61), 31 (0.61), 22 (0.40): both door chunks (prediction HIT). Evidence **CONFIRMED** (first CONFIRMED in Days 3 to 5): used the matching dates, "the two cannot be ordered, and the conflict is the tension itself". EVIDENCE line did not say one authority overrides the other (rule HIT). | No. Seed was scar 4, the heaviest. Pre-registered (scar 5 or 9): MISS. Tension 1.0 (predicted 0.8 or 1.0): HIT. |
+| 15 | Keep getting mail meant for Northern Diesel, mine goes there; how can I address this with my mail carrier | admin | none (declined) | n/a | R (correct decline) | Declined before retrieval: "a practical request ... states no competing requirements or obstacles." (prediction HIT) | Seed printed as scar 13 (the new heaviest, unrelated). Not scored. |
+
+### Judgments
+- **Pre-registered seed tests so far: 1 hit (license vs cash), 2 misses (window washer, doors).** By chance the three would give about 0.7 hits, so this is chance level. The lease hit was post hoc.
+- **Seed since the floor recalibrated (declined input 9 to input 15):** seeds were scars 4, 5, 4, 6, 4, 4, 13. The heaviest scar won 5 of 7. The 2 that did not were both on topic (license, lease). Before recalibration it was 6 of 6. Status: back to defect candidate. The agreed trigger (a later pre-registered miss) fired, so `seed_probe.py` was built. Next: run it on real.db against `probe_inputs.txt` and bring the output.
+- **Scar 13 is now the default seed.** Weight 0.2693 against 0.2154 for the next heaviest. Any input that does not clear the similarity floor will seed from the door scar.
+- **Gate:** the mail decline was correct. Declined: 2, both correct. Wrong gate calls: 0.
+- **Evidence overstatement pattern (2 occurrences, no invented facts):** the EVIDENCE line absorbs the user's own claims as if the notes confirmed them (input 11: the economy and Christmas cause from RAG 26; input 13: "reliable company").
+- **Unsupported precedence claim (new watch item, 1 occurrence):** the scar 13 FAILED MERGE line says "neither regulator's requirement outranks the other." Not in the notes, and probably wrong in real life (fire egress usually wins). Not an incident under the rule as written (it is not in the EVIDENCE line and does not say one overrides the other).
+- **Scar quality (pre-marks for check 2):** scar 13 is the clearest scar so far, likely pass. Scar 12 is clear, likely pass.
+- **Near-duplicate pair #2 (my judgment):** scars 6 and 12 ("costs more than ... earns / can spare"). Watch cluster: scars 6, 9, 11 and 12 all say cost versus slow sales. Trigger for merge logic is 3 pairs.
+- **Retrieval:** no new gaps. Scores 0.40 to 0.72. The notes were written in the same words as the inputs (window washer, front doors), which retrieves strongly.
+- **Tension spread (13 scars):** 0.6 x8, 0.8 x4, 1.0 x1. The first 1.0 arrived today.
+
+### Seed probe result (12/24, `seed_probe.py` replayed against the real ledger)
+- **The probe is validated:** it reproduced the seed Annie actually chose in 9 of 9 inputs, using the ledger as it was at each input.
+- **Recalibration did almost nothing.** The floor was 0.30 for the two inputs run with the fixed fallback (ledgers of 6 and 7 scars) and 0.30 to 0.32 for the seven run after recalibration. **My earlier expectation that recalibrating at 8 scars would test or fix the seed behavior was wrong.**
+- **Closest-scar cosine per input:** 0.29, 0.32, 0.18, 0.42, 0.34, 0.35, 0.28, 0.32, 0.03. Six of the nine sit between 0.28 and 0.35, which is the same band as the floor. Only license-cash (0.42) stands out. A concrete input and an abstract one-line scar are rarely similar enough to clear the floor, and the closest scar is often not the related one (contractors input: closest was scar 4, not scar 1).
+- **A scar cleared the floor in 4 of 9 inputs.** In two of those (contractors, min-price) the closest scar was scar 4, which is also the heaviest. The seed differed from the heaviest scar only for license-cash (scar 5) and lease (scar 6), both on topic. The other 7 seeds were the heaviest by default or by coincidence.
+- **The pre-registered misses were near-misses at the floor:** window washer margin -0.04 (closest scar 3, which was on my hit list), doors margin -0.00 (closest scar 8, not on my list).
+- **What-if floors (config only, `ANNIE_SIM_PCT`):** at the 50th and 25th percentiles only 2 of 9 seeds change (window washer to scar 3, doors to scar 8). The heaviest-scar default drops from 7 of 9 to 5 of 9. Lowering the floor is a small lever.
+- **Reading:** not a bug. It is a mismatch between concrete inputs and abstract scars under this embedding model, with the floor sitting in the band where the best matches live. A useful seed reconnect fires on roughly 2 of 9 inputs (22%).
+- **No harm seen:** an unrelated seed scar did not leak into the scars or evidence lines of the outputs reviewed.
+- **Check 3 (3 relevant reconnects):** the current count of 3 is real but thin (1 weak, 1 post hoc, 1 pre-registered). At about 22% per input it stays at the edge.
+- **Options for Day 7 (one change per round):** (a) no change, accept the seed as a weak feature and judge Annie on check 2; (b) config only, `ANNIE_SIM_PCT=50`, which changes 2 of 9 seeds, one arguably better and one not; (c) post-test v0.10 work: embed each scar together with its conclusion and question so concrete inputs match better, or seed nothing when no scar clears the floor. Lean: (a) until the Day 14 verdict, then (c).
+
+### Candidates for the single Day 7 prompt change (one change per round)
+1. EVIDENCE line: state only what the notes say, and keep the user's own claims separate (covers the overstatement pattern and the precedence claim).
+2. Do not attribute feelings the user did not state (1 occurrence, input 12).
+3. Seed: no prompt change. The probe shows a matching limit, not a prompt problem (see the seed probe result above).
+
+### Counters (running, Day 1 to Day 5)
+- Inputs: 15. Declined: 2 (both correct). Wrong gate calls: 0.
+- Scars: 13. Reconnects marked yes: 3 (1 weak, 1 post hoc, 1 pre-registered); none today.
+- Incidents (check 5): 1.
+- Retrieval gaps: 4 provisional + 1 borderline.
+- Seed was the heaviest scar: 6 of 6 before recalibration; 5 of 7 after.
+- Pre-registered seed tests: 1 hit of 3.
+- Near-duplicate scar pairs: 2 (both my judgment).
+- Watch: attributed feeling 1; evidence absorbs user claims 2; unsupported precedence claim 1.
+- Days used: 5 (check 4 needs 9 of 14).
+
+### Held for later
+- `seed_probe.py` run done 12/24 (result above). No further probe runs needed unless the ledger or embedder changes.
+- Derm Shield input (domain inventory): hold for Day 6 or later, not on the same day as another cheap-vs-reliable input.
+- Remaining licensing and inspection ideas (paste the wording of any unused ones).
+- Day 7 (Sat 12/26): bring `status`, `declined` and `trend` screenshots plus this log; run `trendtest`.
+
+### How to run the probe (second Terminal window, the one showing %)
+1. Put `seed_probe.py` and `probe_inputs.txt` in the `annie_v0_9` folder.
+2. Type these as separate lines:
+   - `cd ~/Desktop/annie_v0_9`
+   - `source .venv/bin/activate`
+   - `python seed_probe.py --db real.db --file probe_inputs.txt`
+3. Keep Wi-Fi on (the embedding model checks for updates). It takes about 15 seconds. It reads a copy of real.db and changes nothing.
+
+---
+## Day 6: (copy the Day 5 block)

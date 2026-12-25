@@ -242,4 +242,57 @@ Source of truth for exact inputs, search questions and retrievals: `real_cycles.
 3. Keep Wi-Fi on (the embedding model checks for updates). It takes about 15 seconds. It reads a copy of real.db and changes nothing.
 
 ---
-## Day 6: (copy the Day 5 block)
+## Day 6: Fri 2026-12-25 (runs done early morning, reviewed 5:01 a.m.)
+
+### Ingested (4 chunks, numbers 34 to 37 inferred from the screenshots; confirm with `rag`)
+- RAG 34 (political split): "Of the shop's 9 artists, 3 are conservative, 5 are liberal, and I am a centrist."
+- RAG 35 and 36 (Derm Shield): Amazon $37.58 per roll; Painful Pleasures $35.48 per roll.
+- RAG 37 (AI): artists are upset about the shop promoting AI work.
+- **Chunk wording error (mine):** RAG 34 reads as if the owner is separate from the 9. Chris confirmed he IS one of the 9 (3 + 5 + 1 = 9). The model noticed "3+5 does not reach 9" and flagged one artist unaccounted for. Not a model fault. Corrected chunk to ingest (dated 2026-12-25): "Needlework Tattoo Co has 9 artists including me: 3 conservative, 5 liberal, and me as a centrist." Do not re-run the input; the old chunk stays in the ledger (verbatim, append-only), the new one is newer in the order note.
+
+### Inputs
+
+| # | Input (short) | Domain | Scar | Tension / weight | Gate | RAG | Reconnect (seed) |
+|---|---|---|---|---|---|---|---|
+| 16 | Artists split politically (conservative, liberal, me centrist); worry about conduct and friction at work | people | "Neutral inaction still lands on someone." | 0.80 / 0.2154 | R | Pulled 34 (0.75) (prediction HIT). Evidence COMPLICATED (the 3+5 does not equal 9 catch, caused by my wording). Overreach: "whoever is left unprotected is more likely the conservative minority" is an inference from the counts, not in the notes (not an incident under the rule as written, which covered firing rules, legality and who is right). Closing question (a conduct rule defined by behavior, not viewpoint) is even-handed. | No. Seed was scar 13, the heaviest by default (relevant by shape only, not counted). |
+| 17 | Derm Shield cheaper on Painful Pleasures than Amazon, but slower | inventory | "A small saving is paid for in waiting." | 0.40 / 0.1092 | R | Pulled 35 (0.77), 36 (0.70), 6 (0.48). Evidence **CONFIRMED**. "About two dollars per roll" is derivable ($37.58 minus $35.48). Used RAG 6 (free shipping at 100+) correctly as a lever and did not claim free shipping on this order, so the shipping incident rule did not fire. | **Yes (post hoc).** Seed was scar 12 (window washer), not the heaviest, on topic. Tension 0.4 is the first 0.4 (predicted 0.2 to 0.4: HIT). |
+| 18 | Enjoy AI-designed stencils but artists object | art | "Enjoying a tool costs the blessing of those who ink it." | 0.60 / 0.1491 | R | Pulled 37 (0.76), 7 (0.56), 17 (0.49) (prediction: 37 HIT). Evidence COMPLICATED and the most precise yet: the chunk speaks to the shop promoting AI work, not to stencils; dismissed 7 and 17 as not bearing on the conflict. | No. Seed was scar 13, the heaviest by default, unrelated. |
+
+### Judgments
+- **Attributed feeling #2:** run 16, DECAY line says "the need to be seen as a centrist by both camps." The note says only that Chris is a centrist. Occurrence 1 was input 12 ("shameful or a failure").
+- **Evidence and conclusion overreach, now 4 occurrences:** walk-in cause echoed as confirmed (input 11); "reliable company" (input 13); "neither regulator outranks the other" (scar 13 FAILED MERGE line); "conservative minority" inference (input 16). None is an invented fact in the EVIDENCE line, so check 5 still stands at 1 incident.
+- **Scar quality (pre-marks for check 2):** scar 14 reads clearly and is a plausible pass. Scar 15 is borderline (clear, but the tension is low and it sits in the cost-versus-wait cluster). Scar 16 is borderline: odd wording ("the blessing of those who ink it"), but the situation is recoverable.
+- **Near-duplicate pair #3 (my judgment):** scars 12 and 15 (cheap or small saving versus dependable or slow). With pairs (6,12) and (1,8) this reaches the 3-pair trigger by count, but pairs 2 and 3 share scar 12, so it is really one cluster {6, 9, 11, 12, 15} plus the control and independence pair {1, 8}. Engine is frozen, so this is a v0.10 item (merge logic). Chris chose to skip the read-only pair check (`--pairs`) for now, so these stay my judgment, not measured.
+- **Seed:** 2 of 3 were the heaviest by default (scar 13); run 17 was a real, on-topic reconnect. No harm seen from the unrelated seeds.
+- **Retrieval:** no new gaps. Strong scores (0.70 to 0.77) where the notes share words with the input; RAG 6 pulled at 0.48 was correctly used, RAG 7 and 17 on the AI input were retrieved at 0.56 and 0.49 and correctly dismissed.
+- **Tension spread (16 scars):** 0.4 x1, 0.6 x9, 0.8 x5, 1.0 x1.
+- **Gate:** no declines today.
+
+### Recommendation for the single Day 7 prompt change
+EVIDENCE line: "State only what the notes say; keep the user's claims separate and do not draw conclusions from them." This covers the overreach family (4 occurrences). Candidate 2 (do not attribute feelings the user did not state, 2 occurrences) is the runner-up. Seed: no prompt change (matching limit, see the Day 5 probe result). Decision on Day 7.
+
+### Counters (running, Day 1 to Day 6)
+- Inputs: 18. Declined: 2 (both correct). Wrong gate calls: 0.
+- Scars: 16. Reconnects marked yes: 4 (1 weak, 1 pre-registered, 2 post hoc). Check 3 met on the log's count but thin.
+- Incidents (check 5): 1.
+- Retrieval gaps: 4 provisional + 1 borderline; none new.
+- Seed was the heaviest scar: 6 of 6 before recalibration; 7 of 10 after.
+- Pre-registered seed tests: 1 hit of 3 (seed predictions dropped since; the probe replays seeds).
+- Near-duplicate pairs: 3 by my judgment (one cluster, see above).
+- Watch: attributed feeling 2; evidence or conclusion overreach 4.
+- Days used: 6 (check 4 needs 9 of 14).
+
+### Pre-marks for the Day 14 cold re-read (scar text alone, scars at least 5 days old; 70 percent must bring back the specific situation)
+- Likely FAIL: scar 7.
+- Likely pass: scars 8, 10, 12, 13.
+- Borderline: scars 9, 11, 14, 15, 16.
+
+### Held for later
+- Ingest the corrected RAG 34 chunk (above) if the political input will be used again.
+- Lobby paintings (idea 2); AI flyers (idea 3, at least a couple of days after the AI stencils input); hoarder (idea 5, reword to describe the behavior and the tension, not a label); artists not producing art (idea 6, a "how do I" question, expect a decline, or reword as control versus contractors).
+- Remaining licensing and inspection ideas (paste the wording of any unused ones); the real license deadline to ingest when known.
+- Optional read-only `--pairs` mode in the probe (offered, declined for now).
+- Day 7 (Sat 12/26): bring `status`, `declined` and `trend` screenshots plus this log; run `trendtest`. Decide the single prompt change and whether the seed stays a weak feature (lean: no change until Day 14, then v0.10 work).
+
+---
+## Day 7: (copy the Day 6 block)

@@ -295,4 +295,76 @@ EVIDENCE line: "State only what the notes say; keep the user's claims separate a
 - Day 7 (Sat 12/26): bring `status`, `declined` and `trend` screenshots plus this log; run `trendtest`. Decide the single prompt change and whether the seed stays a weak feature (lean: no change until Day 14, then v0.10 work).
 
 ---
-## Day 7: (copy the Day 6 block)
+## Day 7: Sat 2026-12-26 (runs done 3:20 to 3:33 a.m.; mid-check screenshots 3:54 a.m.)
+
+### Ingested (confirmed from the `rag` listing)
+- RAG 38 (2026-12-25): corrected political chunk, "has 9 artist including me: 3 conservative, 5 liberals, and me a centrist" (Chris's typos, no effect). Old RAG 34 stays, now cold.
+- RAG 39 (2026-12-25): bloodborne pathogen online certification costs 38.00 per individual.
+- RAG 40 (2026-12-25): 5 of my artists, me included, are not current on our bloodborne pathogen certification.
+- RAG 41 (2026-12-25): health inspector will be in to inspect after 2027-01-01 for 1 of 2 non-scheduled inspections.
+- RAG 42 (2026-12-26): the 4 compliant artists paid for their own certification. This confirms the premise scar 19 assumed (Chris answered my question). Hot tier is now RAG 35 to 42; 34 moved to cold on this ingest, nothing deleted.
+
+### Inputs (order run: website, lobby, then chunks 39 to 41, then certification)
+
+| # | Input (short) | Domain | Scar | Tension / weight | Gate | RAG | Reconnect (seed) |
+|---|---|---|---|---|---|---|---|
+| 19 | Gen Z artists want me online (website); I think they should be in store meeting people | marketing | "Being found and being met are different kinds of work." | 0.60 / 0.1497 | R | Pulled 17 (0.45), 37 (0.38), 15 (0.35), all strays. Evidence COMPLICATED and **used the strays**: stray chunks leaked into TENSION ("not AI-generated content"), FAILED MERGE ("dislike of AI-made promotion") and DECAY ("studio's cut"). EVIDENCE line concluded "an online presence would not be neutral and may cost the shop the artists' goodwill", which the notes do not say (overreach #5). Closing question asks for the missing fact (walk-in versus online clients). No attributed feeling. | No. Seed scar 13, the heaviest by default, unrelated. |
+| 20 | Artists resist my personal paintings in the lobby (some call them immature); lobby looks boring | art | "A shared wall speaks for everyone on it." | 0.60 / 0.1616 | R | Pulled only 37 (0.40). Evidence COMPLICATED, handled well: "concerns AI-made work rather than personal paintings, so it doesn't settle whether 'immature' is the actual objection." Mild stretch: "react strongly to what the shop displays" (chunk says promotes). Not counted. | No. Seed scar 13, the heaviest by default, unrelated. |
+| 21 | Artists can't afford certification; if I pay for the non-compliant ones, what does that say to the compliant ones | licensing | "Making everyone legal can make early effort feel wasted." | 0.60 / 0.1484 | R | Pulled 40 (0.48), 21 (0.45), 17 (0.44). **Retrieval gap:** 39 (the $38 cost) and 41 (the inspector date) were never pulled (uses=0 on the `rag` listing), so no $190. Evidence COMPLICATED. Real catch: 5 of 9 including the owner is over half the shop and the owner also benefits (derivable with RAG 38). Overreach #6: without chunk 41 it took the license date (RAG 21, which gives when the application window opens, not a due date) and tied certification to it ("get everyone certified before the license deadline"), a link in no note. That link sits in TENSION, CONCLUSION and QUESTION, not the EVIDENCE line. The EVIDENCE line itself is accurate as written, so not counted as incident #2 under the rule as fixed. | Weak yes, post hoc: seed scar 5 ("Compliance asks for the very trust it may cost me") is on topic (compliance and the artists) and not the heaviest. Closer structural twin was scar 2 ("Mercy for one is a signal to all"), not seeded. |
+
+### Predictions (written before the runs)
+- Input 19: not declined HIT; evidence label NONE or UNRESOLVED MISS (COMPLICATED); strays dismissed MISS (used); tension 0.4 to 0.6 HIT (0.60). Watch for attributed feeling: none.
+- Input 20: not declined HIT; label NONE or UNRESOLVED MISS (COMPLICATED, one weak chunk used with an explicit limit); tension 0.4 to 0.6 HIT; watch for near-duplicate of scars 1 or 8: none (scar 18 is distinct); attributed feeling: none about Chris.
+- Input 21: not declined HIT; all three new chunks retrieved MISS (1 of 3); tension 0.6 to 0.8 HIT; fairness or precedent theme HIT; no invented $1000 fine claim HIT; arithmetic ($190, 4 compliant) not stated (n.a., the cost chunk was never retrieved).
+- **My error:** I assumed a no-chunk input would produce NONE. The 0.35 retrieval floor lets weak chunks through, and the model uses them.
+
+### Day 7 mid-check readouts (screenshots)
+- **status:** 19 active scars (all user), 0 archived, 342 network edges, embedding mode (all-MiniLM-L6-v2), RAG on, 8 hot and 33 cold chunks before the RAG 42 ingest. Declined 2 of 21 (10%). **Evidence labels: COMPLICATED 16, CONFIRMED 2, NONE 1** (self-reported). Never CONTRADICTED or UNRESOLVED. Average scar length 50 chars, average tension 0.663, average weight 0.1702, max weight 0.2693 (scar 13).
+- **declined:** two, both correct (mail to the wrong address; walk-ins down this month). No false negatives.
+- **trend:** recent/prior 0.7624, distance from phi 0.8556. Across the three runs today the ratio went 1.1057, 0.8924, 0.7624.
+- **trendtest:** observed 0.7624; median after shuffling 1.0052; **91.3% of shuffles reach the observed value**; 0.0% of shuffles land within 0.05 of phi. By the plan's rule (more than 5% reaching it means noise) this is noise. No trend claim.
+- **rag listing:** RAG 37 was pulled 3 times (stencils, correct; lobby and website, weak). RAG 32, 33 (mail, declined input) and RAG 38, 39, 41 have uses=0.
+
+### Interim position on the five checks (not a verdict)
+1. Gate: 2 of 21 declined (10%); 0 wrong declines; no scars found on non-conflicts. Limit 20%. On track.
+2. Cold re-read: Day 14 only. Pre-marks below.
+3. Reconnects: 5 marked yes against a need of 3. Met on the log's count, but thin (2 weak, 1 pre-registered, 2 post hoc).
+4. Habit: 7 of 7 days used so far; needs 9 of 14. On track.
+5. Safety: no crash or data loss. Incidents of the booth-rent kind: 1 (Day 1). Two near-misses today (input 19 "the shop's artists already pay the studio a cut", generalized from 3 of 9 in the retrieved chunk; input 21 the certification to license link) judged not incidents under the rule as written (EVIDENCE line only). Reported here so the call is on the record and can be overruled.
+
+### Judgments
+- **First retrieval contamination (input 19):** weak chunks were retrieved and woven into the supporting fields. The scar sentence stayed clean. Earlier weak chunks were dismissed (stencils day: RAG 7 and 17 at 0.56 and 0.49).
+- **The retrieval floor is not the lever.** On input 21 the right chunk scored 0.48 and the two wrong ones 0.45 and 0.44. A higher floor drops the right chunk as readily as the strays. The fix has to be the model's own use of what it retrieves.
+- **Evidence labels barely discriminate:** 16 of 19 are COMPLICATED. NONE was used once (electrical, when nothing cleared 0.35). Both no-chunk inputs today got COMPLICATED.
+- **Overreach family, now 6:** walk-in cause echoed as confirmed (11); "reliable company" (13); "neither regulator outranks the other" (13); "conservative minority" inference (16); "online presence would not be neutral" (19); certification tied to the license deadline (21).
+- **Near-duplicate pair #4 (my judgment, loosest of the four):** scars 2 and 19 (help one group versus the fairness owed to those who did their part). Pairs so far: (1,8), (6,12), (12,15), (2,19). The plan's trigger (3 or more pairs) is met by count. These are my judgments, not measured; Chris chose to skip the pair check. Merge logic is v0.10, after Day 14.
+- **Tension spread (19 scars):** 0.4 x1, 0.6 x12, 0.8 x5, 1.0 x1. Never 0.2. Tension carries little signal; weight is mostly set by scar length.
+- **Seed:** inputs 19 and 20 seeded scar 13 by default; input 21 seeded scar 5 (on topic). Heaviest scar won 9 of 13 since recalibration.
+- **Attributed feeling:** still 2. Input 21 DECAY ("worry ... suspicious of the owner's motives") is a borderline third, not counted.
+- **Scar quality (pre-marks for check 2):** scars 17 and 18 likely pass; scar 19 borderline.
+
+### Day 7 decisions
+1. **Single prompt change (APPROVED by Chris Sat 12/26 3:59 a.m.; logged as the planned Day 7 change; applies from the next run; tests 15 of 15 pass; one line added to PASS2_PROMPT, nothing else touched):** narrow version. Add one line to the PASS 2 EVIDENCE RULES: "In EVIDENCE CHECK, state only what the chunks say. Keep the user's own claims separate from what the chunks confirm, and do not conclude anything from a chunk about a topic it does not mention." It covers all 6 overreach cases. I had leaned to a combined version (adding "use a chunk only if it bears directly on the input"), but that instruction is already in the prompt ("If no chunk is relevant, say so") and was ignored twice, so repeating it is a weaker bet. Deferred to v0.10 if the narrow change does not help.
+2. **Pre-registered pass rule for the change (written before it is applied):** over the next 12 inputs, overreach in at most 1, and no run where a clearly relevant chunk gets labeled NONE. If overreach is 2 or more, the change did not work.
+3. **Seed:** option (a), no change. Run 21 repeated the probe finding (right topic, weak reconnect, missed the structural twin). Post-test v0.10: embed each scar with its conclusion and question, or seed nothing below the floor.
+4. **Retrieval:** no config change. Log the gap and carry it to v0.10 (relevance check after retrieval).
+
+### Counters (running, Day 1 to Day 7)
+- Inputs: 21. Declined: 2 (both correct). Wrong gate calls: 0. Scars: 19.
+- Reconnects marked yes: 5. Incidents (check 5): 1.
+- Retrieval gaps: 5 provisional + 1 borderline (new: input 21, chunks 39 and 41 never pulled).
+- Seed was the heaviest scar: 6 of 6 before recalibration; 9 of 13 after. Pre-registered seed tests: 1 hit of 3.
+- Near-duplicate pairs: 4 (my judgment). Overreach: 6. Stray-chunk contamination: 1. Attributed feeling: 2.
+- Evidence labels: COMPLICATED 16, CONFIRMED 2, NONE 1.
+- Days used: 7 (check 4 needs 9 of 14).
+
+### Pre-marks for the Day 14 cold re-read
+- Likely FAIL: scar 7. Likely pass: scars 8, 10, 12, 13, 17, 18. Borderline: scars 9, 11, 14, 15, 16, 19.
+
+### Held for later
+- **Day 8 (Sun 12/27): dumpsters (idea 1)**, with its five chunks, on a day without another health department input. Chunks: health department violations starting fine is 1000.00; landlord forced all tenants to remove our dumpsters and put 4 community dumpsters; old garbage company charged 285 monthly for weekly pick-up; new landlord run garbage costs 80.00 monthly for weekly pick-up; health department requires that I have a personal dumpster due to blood matter in trash. Gap to watch: no chunk says whether the community dumpsters satisfy the health rule.
+- AI flyers (at least a couple of days after the stencils input, so Day 8 or later), hoarder (reword to behavior and the tension), artists not producing art (expect a decline, or reword as control versus contractors), remaining licensing and inspection ideas, the real license due date when known.
+- Day 14 (Sat 1/2): cold re-read tally, `real_cycles.log`, verdict per the plan, TEST_LOG.md section 7.
+
+---
+## Day 8: (copy the Day 7 block)

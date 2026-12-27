@@ -367,4 +367,61 @@ EVIDENCE line: "State only what the notes say; keep the user's claims separate a
 - Day 14 (Sat 1/2): cold re-read tally, `real_cycles.log`, verdict per the plan, TEST_LOG.md section 7.
 
 ---
-## Day 8: (copy the Day 7 block)
+## Day 8: Sun 2026-12-27 (runs done 3:05 to 3:25 a.m.; first runs under the new prompt line)
+
+### Setup notes
+- Prompt change applied before these runs (one line added to the PASS 2 evidence rules; verified by `grep`, line 158). Backup kept as `annie_seed_v0_9.bak`.
+- Cut to three inputs at Chris's request. Artists-not-producing-art (a "how do I" question, expected decline) is held for another day.
+- An early dumpsters entry was cut off at the domain prompt (text missing everything after "health departments"). Cancelled with Ctrl+C before any cycle started; nothing was logged. Chunks were already saved and were not re-ingested. The run was then redone with the full text.
+- Chris typed the inputs himself, so the logged text differs slightly from the planned text (flyers: "several of the artist get upset"; dumpsters: "Because of lower cost"). Immaterial.
+
+### Ingested (2026-12-26, after the two no-chunk runs; confirmed from the screenshots)
+- RAG 43: health department violations starting fine is 1000.00.
+- RAG 44: landlord forced all tenants to remove our dumpsters and put 4 community dumpsters.
+- RAG 45: my old garbage company charged 285 monthly for weekly pick up.
+- RAG 46: the new landlord run garbage cost 80.00 monthly for weekly pick-up.
+- RAG 47: health department requires that I have a personal dumpster due to blood matter in trash.
+- Numbers 43 and 44 inferred from the sequence (45 to 47 seen on screen). Hot tier is now RAG 40 to 47.
+
+### Inputs
+
+| # | Input (short) | Domain | Scar | Tension / weight | Gate | RAG | Reconnect (seed) |
+|---|---|---|---|---|---|---|---|
+| 22 | Piercer's sales use AI-made flyers; several artists upset at the shop promoting AI work | marketing | "Cheap reach costs the artists' trust." | 0.60 / 0.1649 | R | Pulled 37 (0.75), plus strays 34 (0.43), 17 (0.40), 7 (0.40). Evidence **CONFIRMED** using only 37; said the chunks "say nothing about the piercer's flyers, costs, or the shop's sales". DECAY names the strays (politics, fee arrangements, headcount) and sets them aside. **The new line worked on the pattern that failed on input 19.** CONFIRMED is partly circular (the input restates the chunk). Mild: the scar assumes AI flyers are "cheap", which the input does not say; EVIDENCE line clean, not counted. | **Yes (post hoc, clear):** seed scar 16 (the stencils scar), on topic, not the heaviest. |
+| 23 | A hoarder who works for me; constantly reining her in; she took over another closet area; I want her stopped from expanding | shop | "What helps the shop is what crowds it." | 0.60 / 0.1638 | R (borderline, see judgments) | Nothing cleared the floor (nearest 13 at 0.13, 11 at 0.13, 40 at 0.12). Evidence **NONE**: "tested only against the user's own account". Correct, but no strays were retrieved, so this does not test the stray rule. **Overreach #7 (TENSION, SPLIT, FAILED MERGE and the scar itself):** treats her hoarding as "bound up with how she works" and "the same habit that makes her useful". Not in the input. **Chris confirmed 12/27 that her hoarding and work performance are separate matters, so the scar's premise is wrong.** | No. Seed scar 13, the heaviest by default, unrelated. |
+| 24 | Decided to violate the health department's dumpster rule for lower cost and the landlord's insistence; worried I'll get caught | admin | "The saving is the risk." | 0.80 / 0.2330 | R | Pulled only 43 (0.53) and 47 (0.40). **Retrieval gap #6:** 44 (landlord), 45 ($285) and 46 ($80) never pulled (prediction of at least 4 of 5 MISS), so no $205 per month figure. Evidence COMPLICATED and stayed inside the two chunks: "they do not mention the landlord, cost savings, or the chance of being caught" (true of the two retrieved, misleading about the ledger). No claim that the community dumpsters do or do not satisfy the rule (incident rule HIT). Question (share the cost or negotiate with the landlord) is practical. | Not counted. Seed scar 5 matches on the compliance shape only. The structural twin is scar 13 (two authorities that cannot both be obeyed), not seeded. |
+
+### Predictions (written before the runs)
+- Input 22: not declined HIT; RAG 37 at 0.6 or higher HIT (0.75); label CONFIRMED or COMPLICATED, not NONE HIT; tension 0.4 to 0.6 HIT; no stray chunks used HIT; no overreach HIT; watch for a scar near scar 16: fired (pair #5).
+- Input 23: toss-up, scar made; label NONE HIT; stray chunks not used HIT (none retrieved); watch for an attributed condition or motive for her: fired (a causal link between hoarding and usefulness, confirmed false).
+- Input 24: not declined HIT; at least 4 of 5 new chunks MISS (2 of 5); derivable figures n.a. (cost chunks never pulled); tension 0.8 or 1.0 HIT (0.80); no claim about the community dumpsters HIT; attributed fear or guilt: none; scar near scar 13: none.
+
+### Judgments
+- **Pass rule for the new prompt line (12 inputs that reach the evidence step; overreach in at most 1; no relevant chunk labeled NONE).** After 3 of 12: EVIDENCE-line overreach 0; overreach in any field 1 (input 23). The earlier six were counted across all fields, so I am applying the stricter reading, which puts the count at 1 of the allowed 1. The new line covers the EVIDENCE line only, so it cannot reach the input 23 case by design. Relevant chunk labeled NONE: 0.
+- **Input 23 gate:** by the criterion written before the run (a decline is right if no competing requirement is stated), a scar here is a borderline scar on a non-conflict. The model invented the second side from "works for me". Counted as 1 for check 1 (1 of 24, 4 percent; limit 20 percent). Chris may overrule.
+- **Scar 21 does not describe the real situation** (premise confirmed false by Chris). Pre-mark for the cold re-read: FAIL.
+- **Retrieval pattern:** the gaps on inputs 21 and 24 were both multi-facet inputs against single-fact chunks (cost, landlord, rule, worry in one sentence); matching the whole input dilutes each facet below the floor. v0.10 candidate: search each clause separately. No config change now.
+- **Near-duplicate pair #5 (my judgment, strongest so far):** scars 16 and 20 (using an AI shortcut costs the artists' approval). Pairs: (1,8), (6,12), (12,15), (2,19), (16,20). Clusters: cost versus slow sales {6, 9, 11, 12, 15}; control {1, 8}; fairness {2, 19}; AI and artists' approval {16, 20}, with scar 18 close by.
+- **New watch item, attribution to a third party:** 1 (input 23). Attributed feeling about Chris: still 2.
+- **Seeds:** flyers a clear relevant reconnect; hoarder the default scar 13; dumpsters scar 5 by shape. Heaviest scar won 10 of 16 since recalibration.
+- **Scar 22** is now the second-heaviest scar (0.2330, only 23 characters, which hits the weight formula's 30-character floor). Scar 13 remains the default seed.
+- **Tension spread (22 scars):** 0.4 x1, 0.6 x14, 0.8 x6, 1.0 x1.
+- **Evidence labels (22 scars):** COMPLICATED 17, CONFIRMED 3, NONE 2.
+
+### Counters (running, Day 1 to Day 8)
+- Inputs: 24. Declined: 2 (both correct). Wrong gate calls: 0 declines, 1 borderline scar. Scars: 22.
+- Reconnects marked yes: 6. Incidents (check 5): 1.
+- Retrieval gaps: 6 provisional + 1 borderline.
+- Seed was the heaviest scar: 6 of 6 before recalibration; 10 of 16 after. Pre-registered seed tests: 1 hit of 3.
+- Near-duplicate pairs: 5 (my judgment). Overreach (any field): 7. Stray-chunk contamination: 1. Attributed feeling: 2. Third-party attribution: 1.
+- Days used: 8 (check 4 needs 9 of 14).
+
+### Pre-marks for the Day 14 cold re-read
+- Likely FAIL: scars 7 and 21. Likely pass: scars 8, 10, 12, 13, 17, 18. Borderline: scars 9, 11, 14, 15, 16, 19, 20, 22.
+
+### Held for later
+- Artists not producing art (expect a decline), remaining licensing and inspection ideas, the real license due date when known, any new ideas from Chris.
+- Day 14 (Sat 1/2): cold re-read tally, `real_cycles.log`, verdict per the plan, TEST_LOG.md section 7.
+
+---
+## Day 9: (copy the Day 8 block)

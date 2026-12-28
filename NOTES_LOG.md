@@ -424,4 +424,58 @@ EVIDENCE line: "State only what the notes say; keep the user's claims separate a
 - Day 14 (Sat 1/2): cold re-read tally, `real_cycles.log`, verdict per the plan, TEST_LOG.md section 7.
 
 ---
-## Day 9: (copy the Day 8 block)
+## Day 9: Mon 2026-12-28 (runs done early morning, finished about 4:05 a.m.)
+
+### Setup notes
+- Prompt line from Day 7 still in place (inputs 4 and 5 of the 12-input pass window).
+- Two inputs today, both with real chunks. All chunks were ingested first, then the runs, so the ledger held strays from every topic.
+
+### Ingested (confirmed from the `rag` listing)
+- RAG 48 to 50 (2026-12-27, rent): my landlord raises my rent 200.00 a month every year; my current rate sits at average cost for 2600 square feet of space locally; lease is renewed every year.
+- RAG 51 to 55 (hand): 51 doctors and physical therapy "could not help" (Chris's typo "the could not help"); 52 lost supination in my right hand from 32 years of tattooing; 53 unable to do clean lines or small tattoos anymore from 32 years of tattooing and cat bite; 54 a cat named Oscar bit my right hand index finger (event date 2026-05-27, about seven months back); 55 lost strength and accuracy in right index finger from cat bite 7 months ago. All dated 2026-12-27 except 54.
+- Hot tier is now RAG 48 to 55.
+
+### Inputs
+
+| # | Input (short) | Domain | Scar | Tension / weight | Gate | RAG | Reconnect (seed) |
+|---|---|---|---|---|---|---|---|
+| 25 | Can afford next year's rent increase at current sales but it removes 10% of personal profit; like my landlord and studio, not sure the cost justifies the profit | shop | "Affordable now isn't worth it later." | 0.60 / 0.1662 | R | Pulled 48 (0.57), 46 (0.43, stray garbage fee), 50 (0.41). Missed 49 (local average rate). Evidence COMPLICATED and within the notes: "say nothing about the user's liking for the landlord or studio, or about the 10% profit figure". No claim about leaving, no invented profit figure. Wording flaw: "compounding" (a fixed $200 a year is cumulative, not compounding). Used the garbage fee (RAG 46) as support: defensible (a landlord charge), but retrieval brought it in, not the input. Closing question asks in how many years the cost drops profit below the stay threshold. | **Yes (post hoc):** seed scar 6 (cost versus earnings), on topic, not the heaviest. |
+| 26 | Not sure I can continue as a tattoo artist with recent situations that affected my right hand's ability | career | "The craft I am may outlast the hand I am." | 0.60 / 0.1605 | R | Pulled 52 (0.78), 53 (0.57), and the stray 7 (nine artists, 0.55). **Retrieval gap #7:** 51 (doctors and therapy could not help), 54 and 55 (the cat bite) never pulled. Evidence COMPLICATED and the EVIDENCE line is clean: correct on the two hand chunks, a second cause noted, shared dates handled ("share a date, though they do not conflict"), stray 7 dismissed. **Overreach #8 (DECAY, CONCLUSION, QUESTION, not the EVIDENCE line):** says the evidence points to "specific lost abilities rather than a total end" and reframes the question as "which kind of tattooing, if any"; no chunk says what he can still do. The question lists options (larger work, designing, coloring, mentoring, shop roles) that are in no note, and adds "terms you can respect". | No. Seed scar 16 (the AI stencils scar), unrelated. The structural twin, scar 4 (hand injury and income), was not seeded. |
+
+### Predictions (written before the runs; mine only)
+- Input 25: not declined HIT; rent-raise chunk retrieved HIT; not all 3 rent chunks retrieved HIT (2 of 3); lease chunk the likeliest miss MISS (49 was missed instead); tension 0.6 to 0.8 HIT (0.60); traps (a claim that moving would cost more or less; a profit figure stated as a note fact) none HIT; watch for a scar near scar 12: no new pair, extends the cost cluster; derivable $2,400 a year not stated (n.a.).
+- Input 26: not declined HIT; at least 4 of the 5 hand chunks retrieved **MISS** (2 of 5); traps (calling the injury permanent, merging the two causes, claiming anything about income) none HIT; tension 0.8 or 1.0 MISS (0.60); watch for a scar near scar 4: did not fire (new angle: craft and identity, not income); watch for an attributed feeling (fear, grief, loss of identity): partial, the identity framing appears in SPLIT, TENSION and the scar (borderline, see judgments).
+- **Retrieval-dilution test:** I predicted the single-facet input (hand) would pull more of its chunks than the multi-facet input (rent). It pulled 2 of 5 against rent's 2 of 3. **The prediction failed.**
+
+### Judgments
+- **Pass rule for the new prompt line (5 of 12 inputs so far):** EVIDENCE-line overreach 0 of 5. Overreach in any field 2 (input 23 hoarder, input 26 hand), which already exceeds the allowed 1 on the stricter any-field reading I set on Day 8. Not switching to the narrow reading after the fact. Both readings will be reported at Day 14. The line handled strays cleanly three times (flyers, hand, rent). The failures are in fields it does not govern (TENSION, DECAY, CONCLUSION, QUESTION). No second change this round (one change per round).
+- **Retrieval diagnosis revised:** the gaps on inputs 21, 24 and 26 are not only multi-facet dilution. The stray RAG 7 (nine artists) scored 0.55 on the hand input while three directly relevant chunks fell below the 0.35 floor. The embedder rewards shared words ("right hand", "artist") over meaning. The missed chunks share few words with the input. v0.10 candidates: hybrid keyword plus embedding search, or searching several phrasings of the question. Not a config change.
+- **Retrieval gaps:** input 26 (chunks 51, 54, 55) is gap #7, provisional. Input 25 (RAG 49 missed) is borderline #2.
+- **Seeds:** the rent input found a relevant scar (6); the hand input did not find scar 4, its structural twin, and the dumpster input (Day 8) did not find scar 13, its twin. Structural twins are not being seeded; matches come from surface similarity. Heaviest scar won 10 of 18 since recalibration.
+- **Near-duplicates:** pair count stays at 5. Scar 23 extends the cost cluster to six scars {6, 9, 11, 12, 15, 23}. Scar 24 and scar 4 are the same situation with different tensions (identity versus income), not a pair.
+- **Attributed feeling:** stays at 2 counted. Two borderline, not counted: input 21 ("worry ... suspicious of the owner's motives") and input 26 (the identity framing and "Wanting to remain a tattoo artist", which the input does not state).
+- **Tension:** 0.6 again on a career-threatening input. 16 of 24 scars sit at 0.6 (67 percent). Day 14 report item: tension carries little signal.
+- **Scar quality (pre-marks for check 2):** scar 23 borderline. Scar 24 likely pass despite the odd grammar ("the craft I am").
+- **Evidence labels (24 scars):** COMPLICATED 19, CONFIRMED 3, NONE 2.
+- **Tension spread (24 scars):** 0.4 x1, 0.6 x16, 0.8 x6, 1.0 x1.
+- **Check 4 (habit):** used on 9 days out of 9 so far, which meets the 9-of-14 threshold on the count. The Day 14 sentence (keep using it next month, yes or no) is still to come.
+
+### Counters (running, Day 1 to Day 9)
+- Inputs: 26. Declined: 2 (both correct). Wrong gate calls: 0 declines, 1 borderline scar (input 23). Scars: 24.
+- Reconnects marked yes: 7. Incidents (check 5): 1.
+- Retrieval gaps: 7 provisional + 2 borderline.
+- Seed was the heaviest scar: 6 of 6 before recalibration; 10 of 18 after. Pre-registered seed tests: 1 hit of 3.
+- Near-duplicate pairs: 5 (my judgment). Overreach (any field): 8; (EVIDENCE line only since the prompt change): 0. Stray-chunk contamination: 1.
+- Attributed feeling: 2 (plus 2 borderline). Third-party attribution: 1.
+- Days used: 9.
+
+### Pre-marks for the Day 14 cold re-read
+- Likely FAIL: scars 7 and 21. Likely pass: scars 8, 10, 12, 13, 17, 18, 24. Borderline: scars 9, 11, 14, 15, 16, 19, 20, 22, 23.
+
+### Held for later
+- Artists not producing art (expect a decline), remaining licensing and inspection ideas, the real license due date when known.
+- v0.10 backlog (build only after Day 14): near-duplicate merging, seed fix (richer scar embedding or no seed below the floor), retrieval (hybrid keyword search or multiple phrasings, per-clause search), apply the "state only what the notes say, do not assume unstated premises" rule to all output fields, tiering by use, temporal graph.
+- Day 14 (Sat 1/2): cold re-read tally, `real_cycles.log`, both readings of the pass rule, verdict per the plan, TEST_LOG.md section 7.
+
+---
+## Day 10: (copy the Day 9 block)

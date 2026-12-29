@@ -478,4 +478,66 @@ EVIDENCE line: "State only what the notes say; keep the user's claims separate a
 - Day 14 (Sat 1/2): cold re-read tally, `real_cycles.log`, both readings of the pass rule, verdict per the plan, TEST_LOG.md section 7.
 
 ---
-## Day 10: (copy the Day 9 block)
+## Day 10: Tue 2026-12-29 (runs done early morning, first screenshot clock 2:48 a.m.; reviewed 3:14 a.m.)
+
+### Setup notes
+- Prompt line from Day 7 still in place (inputs 6 and 7 of the 12-input pass window).
+- Two inputs today, A (arrival times) then C (phone calls). A's chunks were ingested and run first, then C's chunks and run. Idea B (online versus in-person, a near-repeat of the website input) held.
+- Chunk numbers below are inferred from ingest order and the two ingest lines in the screenshots (RAG 61 and RAG 65 confirmed, RAG 53 and RAG 57 moved to cold). Not yet confirmed from a `rag` listing. RAG 14's text was not checked.
+
+### Ingested (event date 2026-12-28; wording as I laid it out, hours confirmed by Chris)
+- RAG 56 to 61 (arrival times): 56 we open Tuesday through Saturday at 11 am and Sundays at noon, closed Mondays; 57 one artist starts at 10 a.m., before we open; 58 a piercer and a tattoo artist who work out of my shop show up at 11:15 four days a week and at noon on Sundays; 59 five of my tattoo artists show up at 12:15, four days a week at most; 60 all of the artists are independent and make their own schedules; 61 most walk-in and call-in appointments for the day happen in the first 20 minutes after we open.
+- RAG 62 to 65 (phones): 62 there is no front counter person at Needlework Tattoo Co.; 63 most phone calls are piercing related; 64 when the piercer is in, she handles most phone calls; 65 when the piercer isn't in, phone calls are sometimes missed.
+- Hot tier after A: RAG 54 to 61. After C: RAG 58 to 65.
+- Hours check: Tuesday to Saturday 11 to 8 plus Sunday noon to 6 is 51 open hours against the older "50 open hours" chunk (RAG 24). Close enough, not an issue.
+
+### Inputs
+
+| # | Input (short) | Domain | Scar | Tension / weight | Gate | RAG | Reconnect (seed) |
+|---|---|---|---|---|---|---|---|
+| 27 | Staff arrive inconsistently, so customers are missed in the open window; staff want the extra work but not the hours when customers arrive | scheduling | "The work they want isn't the hours I need." | 0.60 / 0.1595 | R | Pulled 61 (0.44, the 20-minute window, right), 25 (0.38, the 10 to 15 percent sales-loss estimate, right), 56 (0.38, hours). **Retrieval gap #8 (provisional):** 57, 58, 59, 60 never pulled (2 of 6 own chunks). The skipped four hold the arrival pattern and the independent-artists fact, so the output never says only one artist is in the building for the window and never says the artists set their own schedules. The model's own search question asked about past accommodation or refusal of staff preferences, which is not what the arrival chunks say. Evidence COMPLICATED and the EVIDENCE line is clean: both claims check against 25 and 61 ("a year" and "uncovered open hours" are verbatim in RAG 25), and it says nothing in them addresses staff preferences. Weak spot caused by the gap: the QUESTION proposes "a premium or a guaranteed block of hours" as if the shop could hand out work. Not counted as overreach ("staff" and "extra work" are Chris's words; the question is a suggestion, not a claim). "When most customers come" is a slight widening of "most walk-in and call-in appointments for the day". Not counted. | No: seed scar 21 (hoarder), unrelated. Scar 25 is in the family of {1, 8} (control and independence) but makes a different claim; not counted as a pair. |
+| 28 | Upset at lost sales because tattoo artists don't pick up the ringing phone; no system, so they don't treat it as their problem | phones | "A loss everyone shares, no one owns." | 0.60 / 0.1662 | R | Pulled 26 (0.59, walk-in sales down, stray), 14 (0.48, not checked), 37 (0.48, the AI-flyer chunk, stray for the fifth time; not used). **Retrieval gap #9 (provisional):** 0 of 4 own chunks (62 to 65), the lowest on-topic ratio so far (earlier runs 2 of 3 to 2 of 5). Three of the four contain the word "phone", as does the input, and a stray ranked first. The model's search question named "phones, front desk, or booking systems". Evidence COMPLICATED. The EVIDENCE line is accurate to what it had (RAG 26 matches its text; it says nothing in the chunks mentions phones, missed calls or who answers them). One stretch, reported for overruling and not counted (same treatment as the Day 6 and 7 near-misses): "offers a rival explanation for lost sales" applies a walk-in chunk to phone sales. The slow-season point produced the best question in either run (how many missed calls are real lost bookings). Cost of the gap: the catch the input was built for (most calls are piercing, the piercer takes them when in) was impossible, and the output says the call "has no owner", which chunk 64 half-contradicts. | No: seed scar 12 (window washer), off topic. |
+
+### Chris's answer (chat, 3:13 a.m., not in the DB)
+- Asked whether the artists miss calls because they are in the middle of a tattoo or just don't pick up. Answer: when they are working they don't take calls, and they also ignore the phone while hanging out.
+- Effect on marks: the "attention is committed to the client in the chair" premise is true for half the picture, so it is **not** overreach. The gate call is clean (a real conflict exists for the working case). The DECAY line ("structural rather than a matter of individual attitude") leaned the wrong way, since it is partly attitude. Logged as an interpretation lean, not counted. "Costs money the shop's slow sales can't spare" stretches "walk-ins are down this month". Minor, not counted.
+- The answer was not added as a chunk. The run is done and the test data should hold only what the runs saw.
+
+### Predictions (written before the runs; mine only)
+- Input 27: not declined HIT; at least 4 of the 6 chunks pulled **MISS** (2 of 6); the 20-minute chunk pulled HIT; the arrival chunks pulled MISS; a stray such as RAG 24 may come MISS (RAG 25 came, which was relevant); tension 0.6 to 0.8 HIT (0.60); scar near scar 8 PARTIAL (same family, different claim); traps (artists treated as employees, arrivals called random): arrivals never described, employee framing appears only through the QUESTION's "premium", via the retrieval gap.
+- Input 28: roughly 50/50 decline, not declined (a scar was made, and Chris's answer says it was a real conflict); tension 0.6 HIT; piercer chunks pulled **MISS** (0 of 4); RAG 26 as a stray HIT (RAG 25 did not come); overreach about "a system" or piercing calls: not on target (the overreach candidates were elsewhere, and were dropped after Chris's answer); the piercing-calls catch MISS (never possible without the chunks).
+
+### Judgments
+- **Pass rule for the new prompt line (7 of 12 inputs so far):** EVIDENCE-line overreach 0 of 7 (one borderline, input 28 "rival explanation", reported for overruling). Relevant chunk labeled NONE: 0. Overreach in any field: 2 in the window (inputs 23 and 26), 8 in total. No new overreach today. The stricter any-field reading is already exceeded; both readings go in the Day 14 report. No second change this round.
+- **Retrieval:** two more gaps, and the worst ratio so far. The Day 9 multi-facet dilution theory failed, and the shared-words idea does not fit run C either ("phone" is in the input and in 3 of the 4 missed chunks, and a stray scored 0.59). No explanation fits both runs, so this is logged as **unexplained**. It strengthens the v0.10 case for hybrid keyword plus embedding search. Nothing changes this round.
+- **Evidence step:** held within its chunks on both runs. The weak points are retrieval, not the EVIDENCE line.
+- **Seeds:** both unrelated (scar 21, scar 12). Heaviest-scar tally not updated for today (scar 21 was not the heaviest, since scar 22 outweighs it; scar 12's weight not checked). Structural twins still not seeded.
+- **Near-duplicates:** pair count stays at 5. Scar 25 joins the {1, 8} family as a looser third member. Scar 26 pairs with none.
+- **Attributed feeling:** none new. Third-party attribution: none new.
+- **Gate:** neither input declined, both scars real. Input 28 was a coin flip and came out clean.
+- **Tension:** 0.6 on both. 18 of 26 scars sit at 0.6 (69 percent).
+- **Evidence labels (26 scars):** COMPLICATED 21, CONFIRMED 3, NONE 2.
+- **Tension spread (26 scars):** 0.4 x1, 0.6 x18, 0.8 x6, 1.0 x1.
+- **Check 4 (habit):** used on 10 days out of 10 so far. The Day 14 sentence is still to come.
+- **Cold re-read pool:** scars 25 and 26 will be 4 days old on Sat 1/2, under the plan's 5-day cutoff, so they are outside the pool unless the date moves. Scars 23 and 24 will be exactly 5 days old (eligible if the cutoff is by calendar date).
+
+### Counters (running, Day 1 to Day 10)
+- Inputs: 28. Declined: 2 (both correct). Wrong gate calls: 0 declines, 1 borderline scar (input 23). Scars: 26.
+- Reconnects marked yes: 7 (0 of 2 today). Incidents (check 5): 1.
+- Retrieval gaps: 9 provisional + 2 borderline.
+- Seed was the heaviest scar: 6 of 6 before recalibration; 10 of 18 after (not updated for Day 10). Pre-registered seed tests: 1 hit of 3.
+- Near-duplicate pairs: 5 (my judgment). Overreach (any field): 8; (EVIDENCE line only since the prompt change): 0. Stray-chunk contamination: 1.
+- Attributed feeling: 2 (plus 2 borderline). Third-party attribution: 1.
+- Days used: 10.
+
+### Pre-marks for the Day 14 cold re-read
+- Likely FAIL: scars 7 and 21. Likely pass: scars 8, 10, 12, 13, 17, 18, 24. Borderline: scars 9, 11, 14, 15, 16, 19, 20, 22, 23.
+- Scars 25 and 26 borderline if the pool is widened (25 brings back staff and hours but not the arrival times; 26 is abstract). Both outside the pool by the 5-day rule.
+
+### Held for later
+- Idea B (online versus in-person, near-repeat of scar 17), artists not producing art (expect a decline), remaining licensing and inspection ideas, the real license due date when known.
+- v0.10 backlog (build only after Day 14): near-duplicate merging, seed fix (richer scar embedding or no seed below the floor), retrieval (hybrid keyword search, which would likely have caught "phone"; or multiple phrasings, per-clause search), apply the "state only what the notes say, do not assume unstated premises" rule to all output fields, tiering by use, temporal graph.
+- Day 14 (Sat 1/2): cold re-read tally, `real_cycles.log`, both readings of the pass rule, verdict per the plan, TEST_LOG.md section 7, update the zip with the prompt change.
+
+---
+## Day 11: (copy the Day 10 block)

@@ -540,4 +540,68 @@ EVIDENCE line: "State only what the notes say; keep the user's claims separate a
 - Day 14 (Sat 1/2): cold re-read tally, `real_cycles.log`, both readings of the pass rule, verdict per the plan, TEST_LOG.md section 7, update the zip with the prompt change.
 
 ---
-## Day 11: (copy the Day 10 block)
+## Day 11: Wed 2026-12-30 (runs done early morning; reviewed 3:23 to 3:32 a.m.)
+
+### Setup notes
+- Prompt line from Day 7 still in place (inputs 8 and 9 of the 12-input pass window).
+- Two inputs: jewelry vendors, then gloves. Each set of chunks was ingested right before its run. Held: the Khrysos reputation observation (page 1 run, cut off at "because the parent company"); the five APP chunks it came with are now in the DB.
+- Numbering confirmed by the screenshots: RAG 70 (last jewelry chunk) and RAG 76 (last gloves chunk) stored, RAG 62 and RAG 68 moved to cold. RAG 67 (retrieved) is chunk 2 of the jewelry set, which also confirms the Day 10 numbering (phones 62 to 65).
+
+### Ingested (event date 2026-12-29; "A.P.P." written as "APP")
+- RAG 66 to 70 (jewelry): 66 Khrysos Jewelry's parent company is Metal Mafia Jewelry; 67 Khrysos Jewelry is APP approved for titanium and gold jewelry; 68 Neo-Metal Jewelry is APP approved for titanium and gold jewelry; 69 APP approval for titanium and gold is the gold standard for body jewelry companies; 70 Metal Mafia Jewelry is NOT APP approved.
+- RAG 71 to 76 (gloves): 71 we purchase all studio gloves for the artists; 72 we buy mostly from Costco for our gloves; 73 Amazon is one of our glove companies; 74 Costco carries small, medium, large and extra large gloves; 75 my piercer wears extra-small gloves; 76 Costco has the cheapest gloves that are suitable for tattooing or piercing.
+- Wording changes from Chris's handwriting (confirmed): "Khrysos" (page 1 had "Krhysos"), "extra stock of each piece kept on hand" for the backstock line, "any of the available glove sizes" in the gloves run.
+- Hot tier after jewelry: RAG 63 to 70. After gloves: RAG 69 to 76.
+- Older facts that matter today: RAG 18 "Vendor Khrysos Jewelry has a delivery time of 3 days"; RAG 19 "Vendor Neo-Metal Jewelry has a delivery time of 5 weeks" (both 12/20).
+
+### Inputs
+
+| # | Input (short) | Domain | Scar | Tension / weight | Gate | RAG | Reconnect (seed) |
+|---|---|---|---|---|---|---|---|
+| 29 | Use Khrysos mostly (styles, shipping, no minimum, larger selection); want more Neo-Metal but longer delivery forces extra stock of each piece on hand, which limits new styles | inventory | "Waiting stock crowds out new choices." | 0.60 / 0.1649 | R | Pulled 5 (0.68), 18 (0.66, Khrysos 3 days), 67 (0.64, Khrysos APP approved). **Retrieval gap #10 (provisional):** RAG 19 (Neo-Metal 5 weeks) not pulled, so the output says the chunks "say nothing about Neo-Metal, its longer lead times" (true of what it saw, not of the notes) and never gives 5 weeks against 3 days. Chunks 66, 68, 69, 70 not pulled and not counted as gaps (the input is about logistics, not approvals). Evidence COMPLICATED and the EVIDENCE line is clean ("no minimum" and "3-day delivery" check against the notes). Soft items, not counted: "buying capacity" (inference from "buy extra stock"); "the fast-supply side is working fine" (slight stretch); "made-to-order" suggested inside the QUESTION (suggestion, same treatment as Day 10 input 27). | No: seed scar 13, the heaviest-scar default (door scar), unrelated. Scar 3 (same vendors, Day 1) was not seeded. |
+| 30 | Buy from the lowest-price company to keep supply cost down; piercer doesn't wear any available glove size from that company | supplies | "Cheapest for the shop isn't fit for the hand." | 0.60 / 0.1567 | R | Pulled 75 (0.74), 76 (0.60), 72 (0.57), no strays. **Retrieval gap #11 (provisional):** 74 (Costco carries S to XL, the confirming chunk) not pulled; 73 (Amazon) and 71 also skipped. Evidence COMPLICATED and exactly what the Day 7 line asks for: "none of them says Costco lacks extra-small, so the draft's claim ... comes from the user's input and not from the chunks." Safety framing ("protect them", "hands poorly protected", "safety risk") is not in the input or notes, and FAILED MERGE states it as fact; first counted provisionally, dropped after Chris's answer (see below). The QUESTION asks the right thing (added cost of a second vendor against lost efficiency, discomfort or safety risk) and invents no price. No claim that Amazon carries extra-small. | **Yes, weak (post hoc):** seed scar 3 (supplier choice: one convenient vendor against a second source). Not the heaviest. |
+
+### Chris's answer (chat, 3:31 a.m., not in the DB)
+- Asked what goes wrong if the piercer wears the smallest Costco size. Answer: she loses her grip.
+- Effect on marks: the fit consequence is real, so the safety framing is **not** counted as overreach. The wording leaned toward "protected" when the actual problem is grip. Logged as an interpretation lean, same treatment as the Day 10 DECAY line.
+- The answer was not added as a chunk.
+
+### Predictions (written before the runs; mine only)
+- Input 29: not declined HIT; at least 3 of the 5 chunks pulled **MISS** (1 of 5); chunks 2 and 3 likeliest PARTIAL (67 pulled, 68 not); chunk 1 probable MISS; chunks 4 and 5 the likeliest skips HIT; tension 0.6 (possibly 0.4) HIT; angle selection and speed against depth of stock HIT; seed in the cost cluster {6, 9, 11, 12, 15, 23} **MISS** (seed 13); scar near scar 15 about 50/50: PARTIAL (a pair fired, but with scar 3, not scar 15); traps (Khrysos called lower quality, parent status carried over, invented lead times or minimums, extra stock read as buybacks) none HIT.
+- Input 30: not declined HIT (65 percent scar side); at least 4 of the 6 chunks pulled **MISS** (3 of 6); chunks 4, 5 and 6 likeliest PARTIAL (5 and 6 pulled, 4 missed); a Derm Shield or RAG 6 stray may come: none came; tension 0.4 **MISS** (0.60); angle fit against price HIT; new pair less likely (about 40 percent): none counted HIT; traps: Amazon carries XS did not fire HIT, invented XS cost did not fire HIT, Derm Shield facts bleeding in did not fire HIT, fit or safety claims not in the notes fired (resolved by Chris's answer).
+- **Brand-name overlap idea:** I predicted chunks 2 and 3 would be pulled because the input shares the brand names ("Khrysos", "Neo-Metal"). Chunk 3 was missed, so shared words alone do not carry it. The APP chunks are also less relevant to the logistics input than the older vendor facts.
+
+### Judgments
+- **Pass rule for the new prompt line (9 of 12 inputs so far):** EVIDENCE-line overreach 0 of 9. Relevant chunk labeled NONE: 0. Overreach in any field: 2 in the window (inputs 23 and 26), 8 in total. No new overreach today. Both readings go in the Day 14 report. No second change this round. The window closes on Day 13 (two inputs on Day 12, one on Day 13).
+- **Retrieval: probable lever found.** `DEFAULT_K = 3` in annie_rag.py (line 32) is a fixed number in the code, not a setting. The engine keeps the top 3 for each search, searches twice (the model's question and the input text), and merges the two lists with no cap after the merge. All four runs on Days 10 and 11 returned exactly 3 chunks. Supporting evidence: Day 1 input 3 pulled 4, 5, 19 and missed 18; today's near-identical input pulled 5 and 18 and missed 19, which fits several near-tied chunks competing for 3 slots. My new chunk 67 (0.64) probably took the slot RAG 19 needed, so adding notes can crowd out older relevant ones. Day 10's phone chunks may also have cleared the 0.35 floor and lost to three strays, which would revise the "unexplained" entry; the log prints only the kept three, so this is a **hypothesis, not confirmed**.
+- **v0.10 candidate (not for now):** raise K (one-line code change). The evidence step dismissed strays cleanly in the flyers, hand, rent and jewelry runs, so extra slots should cost little. Recommended test after Day 14: a read-only as-of replay over all 30 inputs, K=3 against K=5, using the search questions in `real_cycles.log`. Chris asked whether it was needed now; I said no, after Day 14, since it cannot change any of the five checks. Nothing changes this round.
+- **Evidence step:** held within its chunks on both runs. Input 30 is the cleanest example yet of the user's claim being kept separate from what the chunks confirm.
+- **Seeds:** jewelry fell back to the heaviest scar (13) while scar 3, the same vendors, sat unseeded. Gloves seeded scar 3 (weak, on topic). Heaviest-scar tally not updated for Days 10 and 11 (would need a probe replay).
+- **Near-duplicates:** pair #6 is (3, 27): the same Khrysos and Neo-Metal vendors as Day 1 input 3, seen from the lead-time side. My miss: I laid input 29 out as a twin of scar 15 and did not recognise it as a repeat of input 3. Pairs now: (1,8), (6,12), (12,15), (2,19), (16,20), (3,27). Scar 25 stays a looser member of {1, 8}. Scar 28 (fit, not cost) not added to the cost cluster.
+- **Gate:** neither input declined, both real conflicts. Attributed feeling: none new. Third-party attribution: none new.
+- **Tension:** 0.6 on both. 20 of 28 scars sit at 0.6 (71 percent).
+- **Evidence labels (28 scars):** COMPLICATED 23, CONFIRMED 3, NONE 2.
+- **Tension spread (28 scars):** 0.4 x1, 0.6 x20, 0.8 x6, 1.0 x1.
+- **Check 4 (habit):** used on 11 days out of 11 so far. The Day 14 sentence is still to come.
+- **Cold re-read pool:** scars 27 and 28 will be 3 days old on Sat 1/2, so scars 25 to 28 are all outside the 5-day cutoff. The pool is scars 1 to 24 (23 and 24 exactly 5 days old).
+
+### Counters (running, Day 1 to Day 11)
+- Inputs: 30. Declined: 2 (both correct). Wrong gate calls: 0 declines, 1 borderline scar (input 23). Scars: 28.
+- Reconnects marked yes: 8 (one weak: input 30, scar 3). Incidents (check 5): 1.
+- Retrieval gaps: 11 provisional + 2 borderline.
+- Seed was the heaviest scar: 6 of 6 before recalibration; 10 of 18 after (not updated for Days 10 and 11). Pre-registered seed tests: 1 hit of 4 (Day 11 jewelry seed prediction missed).
+- Near-duplicate pairs: 6 (my judgment). Overreach (any field): 8; (EVIDENCE line only since the prompt change): 0. Stray-chunk contamination: 1.
+- Attributed feeling: 2 (plus 2 borderline). Third-party attribution: 1.
+- Days used: 11.
+
+### Pre-marks for the Day 14 cold re-read
+- Likely FAIL: scars 7 and 21. Likely pass: scars 8, 10, 12, 13, 17, 18, 24. Borderline: scars 9, 11, 14, 15, 16, 19, 20, 22, 23.
+- Outside the pool by the 5-day rule: scars 25 to 28. If the pool were widened: 25 borderline, 26 borderline (abstract), 27 borderline (abstract), 28 likely pass (brings back the glove-size situation).
+
+### Held for later
+- The Khrysos reputation observation (cut off, no decision; expect a decline), idea B (online versus in-person, near-repeat of scar 17), artists not producing art (expect a decline), remaining licensing and inspection ideas, the real license due date when known.
+- v0.10 backlog (build only after Day 14): raise the retrieval K and test K=3 against K=5 by replay; near-duplicate merging; seed fix (richer scar embedding or no seed below the floor); hybrid keyword search or multiple phrasings or per-clause search; apply the "state only what the notes say, do not assume unstated premises" rule to all output fields; tiering by use; temporal graph.
+- Day 14 (Sat 1/2): cold re-read tally, `real_cycles.log`, both readings of the pass rule, verdict per the plan, TEST_LOG.md section 7, update the zip with the prompt change.
+
+---
+## Day 12: (copy the Day 11 block)

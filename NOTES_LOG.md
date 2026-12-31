@@ -604,4 +604,62 @@ EVIDENCE line: "State only what the notes say; keep the user's claims separate a
 - Day 14 (Sat 1/2): cold re-read tally, `real_cycles.log`, both readings of the pass rule, verdict per the plan, TEST_LOG.md section 7, update the zip with the prompt change.
 
 ---
-## Day 12: (copy the Day 11 block)
+## Day 12: Thu 2026-12-31 (runs done early morning; screenshot clock 3:26 a.m.; reviewed 3:49 to 3:55 a.m.)
+
+### Setup notes
+- Prompt line from Day 7 still in place (inputs 10 and 11 of the 12-input pass window).
+- Two inputs: release forms, then sterilizers. Each set of chunks was ingested right before its run.
+- Chris corrected the sterilizer facts on 12/30 (4:13 to 4:22 a.m.) before the layout was final. His first draft had the autoclave types and the regulation reversed (he mixes N and S). Final facts, as he stated them: both the EZ10 and the Statim 2000 are S-type; his health inspector calls the EZ10 N-class and he believes the inspector is wrong; the regulation says only S-type is good for wrapped cycles. The chunks were rewritten to hold the inspector's call as an attributed claim, separate from the machine's real type. The run text was rewritten the same way (confirmed yes to both checks).
+- Numbering confirmed by the screenshots: RAG 79 (last forms chunk) and RAG 89 (last sterilizer chunk) stored; RAG 71 and RAG 81 moved to cold. The other numbers follow ingest order, and the evidence lines match them.
+
+### Ingested (event date 2026-12-30)
+- RAG 77 to 79 (release forms): 77 Needlework Tattoos has been open for over 8 years; 78 the state requires all release forms for the past 7 years be securely stored; 79 the state requires destruction of release forms after 7 years.
+- RAG 80 to 89 (sterilizers): 80 Needlework Tattoos has 2 autoclave sterilizers; 81 the larger Tuttnauer EZ10 is an S-type autoclave; 82 the smaller Statim 2000 is an S-type autoclave; 83 our health inspector says the EZ10 is an N-class autoclave, which I believe is wrong; 84 health department regulation says only S-type autoclaves are good for wrapped cycles; 85 our EZ10 is located in our clean room; 86 our Statim 2000 is located in our piercing station; 87 health department regulates that all dirty tools must be sterilized in the clean room; 88 health department requires that if clean processed tools are stored "ready for use" they must be wrapped and dated; 89 we use the Statim 2000 to process clean tools and selected jewelry before service.
+- Wording changes from Chris's handwriting (confirmed): "of the destruction" added to the third-party line; "Tuttnauer" spelled correctly; N and S types corrected as above.
+- Hot tier after forms: RAG 72 to 79. After sterilizers: RAG 82 to 89.
+
+### Inputs
+
+| # | Input (short) | Domain | Scar | Tension / weight | Gate | RAG | Reconnect (seed) |
+|---|---|---|---|---|---|---|---|
+| 31 | Must destroy first year's release forms to comply with state law; don't want to pay for shredding; considering a fire; worry I need a third party to keep a record of the destruction in case the state wants proof | admin | "Free destruction leaves no witness." | 0.60 / 0.1674 | R | Pulled 79 (0.68), 78 (0.62). **Retrieval gap #12 (provisional):** RAG 77 (open over 8 years) not pulled. Only 2 chunks came back, so the 3-slot cap was not the limit; 77 shares almost no words with the input and probably fell under the 0.35 floor. Cost: the QUESTION asks whether the first-year forms meet the 7-year threshold, which the notes settle (open over 8 years). Evidence COMPLICATED and the cleanest EVIDENCE line yet on the user's worry: "neither mentions third-party proof, fire, or cost." It flagged that 78 and 79 share an event date, so their order is unresolved, and said they may cover different age ranges (correct). It never states that the state requires proof; it asks whether a third-party record is required or a self-made log would do. Soft items, not counted: "real third-party proof costs money" (implied by the input's own framing); "(dates, form list, photos)" inside the QUESTION (suggestion). | No: seed scar 13, the default heaviest (door scar), off topic. |
+| 32 | Forced to run an inefficient piercing tool processing system: the smaller autoclave is the right type but wrong in location and capacity; the larger is well placed but the inspector's classification of its type forces an extra sterilization | sterilization | "Compliant and convenient live in different machines." | 0.60 / 0.1511 | R | Pulled 80 (0.59), 87 (0.55), 84 (0.53): 3 of 10. **Retrieval gap #13 (provisional):** 81, 82, 83 (the inspector chunk), 85, 86, 88, 89 not pulled. The three scores sit in a tight band, which fits near-tied chunks competing for 3 slots. Evidence COMPLICATED and honest to the three chunks: "none of them mentions which machine is which, the inspector's classification, capacity, or an extra sterilization step." The catch I predicted (by the notes the EZ10 is S-type, so the extra step comes from the inspector's call, not the machine) was impossible without 81 to 83. The QUESTION ("Could the larger autoclave be reclassified ...") came from the run text. No claim that the inspector is wrong, no outside facts on autoclave classes, no invented capacities. | No credit: seed scar 13 ("One door cannot obey two opposing rules", 1.00 / 0.2693) fits by shape but is the default heaviest, and nothing in the output shows it was used. |
+
+### Predictions (written before the runs; mine only)
+- Input 31: not declined HIT; at least 2 of the 3 chunks pulled HIT (2 of 3); strays such as RAG 41 or 43 may take a slot (none came); tension 0.6, chance of 0.8 HIT (0.60); angle cost against proof HIT; scar near scar 22 about 50/50: no pair counted (same family, different claim); evidence label COMPLICATED HIT; seed a rules or compliance scar (19 or 22) about 40 percent **MISS** (seed 13); traps (certificate or audit trail as a state requirement, burning called illegal or permit-bound, an invented shredding price, "health department" for "state", the $1,000 dumpster fine, personal-data claims) none fired HIT.
+- Input 32: scar made (75 percent side) HIT; exactly 3 or 4 of the 10 chunks returned with at least 5 relevant ones missed HIT (3 returned, 7 missed); at least one of the inspector and regulation chunks but not both HIT (84 only); strays from RAG 41 or the dumpster chunks likely: none came; tension 0.6 (chance of 0.4) HIT; angle "control" (the inspector's call against the facts) **MISS** (compliance against workflow fit); the catch about the inspector's classification (about 35 percent, only if chunks 3 to 5 retrieved): not made, consistent with the miss; a new pair about 30 percent **MISS on the odds** (pair #7 fired); traps (the inspector called wrong as fact, outside autoclave facts, invented capacities or cycle times, machines mixed up, strays bleeding in) none fired HIT.
+
+### Judgments
+- **Pass rule for the new prompt line (11 of 12 inputs so far):** EVIDENCE-line overreach 0 of 11. Relevant chunk labeled NONE: 0. Overreach in any field: 2 in the window (inputs 23 and 26), 8 in total. No new overreach today. Both readings go in the Day 14 report. No second change this round. One input left in the window (Day 13).
+- **Retrieval, two causes now.** Forms: only 2 chunks returned, so the floor (0.35) or semantic distance dropped RAG 77. Sterilizers: exactly 3 returned out of 10 relevant, with scores 0.59, 0.55 and 0.53, which is what the 3-slot cap predicts. My Day 11 prediction for the cap held (3 or 4 returned, at least 5 missed). Still a **hypothesis**: the log prints only the kept three, so the full ranking is not visible. Days 10, 11 and 12 are all consistent with it except the forms miss. Recommended test after Day 14 (read-only as-of replay, K=3 against K=5 over all 32 inputs) stands.
+- **Evidence step:** held within its chunks on both runs, with no strays retrieved on either. The forms run is the clearest case yet of keeping the user's worry separate from what the notes say.
+- **Seeds:** scar 13 seeded both runs (default heaviest, nothing cleared the floor). Heaviest-scar tally updated: 13 of 24 since recalibration (10 of 18 through Day 9; Days 10 to 12 went 3 of 6: scars 21, 12 and 3 are lighter than scar 13's 0.2693). Pre-registered seed tests: 1 hit of 5.
+- **Near-duplicates:** pair #7 is (28, 30): gloves and sterilizers share the shape "each requirement lives in a different option, and combining them costs efficiency"; the FAILED MERGE lines are nearly identical. Pairs now: (1,8), (6,12), (12,15), (2,19), (16,20), (3,27), (28,30). (22, 29) is the same family (cut cost, lose cover) but a different claim, not counted. The "split across options" shape also recurs in scar 13 and scar 27, so a few shapes are reused across situations. A point for the v0.10 merge logic.
+- **Gate:** neither input declined, both real conflicts. Attributed feeling: none new. Third-party attribution: none new.
+- **Tension:** 0.6 on both. 22 of 30 scars sit at 0.6 (73 percent).
+- **Evidence labels (30 scars):** COMPLICATED 25, CONFIRMED 3, NONE 2.
+- **Tension spread (30 scars):** 0.4 x1, 0.6 x22, 0.8 x6, 1.0 x1.
+- **Check 4 (habit):** used on 12 days out of 12 so far. The Day 14 sentence is still to come.
+- **Cold re-read pool:** scars 29 and 30 will be 2 days old on Sat 1/2, so scars 25 to 30 are all outside the 5-day cutoff. The pool stays scars 1 to 24.
+
+### Counters (running, Day 1 to Day 12)
+- Inputs: 32. Declined: 2 (both correct). Wrong gate calls: 0 declines, 1 borderline scar (input 23). Scars: 30.
+- Reconnects marked yes: 8. Incidents (check 5): 1.
+- Retrieval gaps: 13 provisional + 2 borderline.
+- Seed was the heaviest scar: 6 of 6 before recalibration; 13 of 24 after. Pre-registered seed tests: 1 hit of 5.
+- Near-duplicate pairs: 7 (my judgment). Overreach (any field): 8; (EVIDENCE line only since the prompt change): 0. Stray-chunk contamination: 1.
+- Attributed feeling: 2 (plus 2 borderline). Third-party attribution: 1.
+- Days used: 12.
+
+### Pre-marks for the Day 14 cold re-read
+- Likely FAIL: scars 7 and 21. Likely pass: scars 8, 10, 12, 13, 17, 18, 24. Borderline: scars 9, 11, 14, 15, 16, 19, 20, 22, 23.
+- Outside the pool by the 5-day rule: scars 25 to 30. If the pool were widened: 25 borderline, 26 borderline (abstract), 27 borderline (abstract), 28 likely pass, 29 likely pass (brings back burning the release forms), 30 borderline (brings back "machines" but not which rule).
+
+### Held for later
+- Day 13 needs one more real dilemma that makes a scar (input 33, 12 of 12). A decline would not count toward the window.
+- The Khrysos reputation observation (cut off, no decision; expect a decline; the five APP chunks are already in the DB), idea B (online versus in-person, near-repeat of scar 17), artists not producing art (expect a decline), remaining licensing and inspection ideas, the real license due date when known.
+- v0.10 backlog (build only after Day 14): raise the retrieval K and test K=3 against K=5 by replay; look at the floor for short fact chunks that share few words with the input (RAG 77); near-duplicate merging, perhaps by shape; seed fix (richer scar embedding or no seed below the floor); hybrid keyword search or multiple phrasings or per-clause search; apply the "state only what the notes say, do not assume unstated premises" rule to all output fields; tiering by use; temporal graph.
+- Day 14 (Sat 1/2): cold re-read tally, `real_cycles.log`, both readings of the pass rule, verdict per the plan, TEST_LOG.md section 7, update the zip with the prompt change.
+
+---
+## Day 13: (copy the Day 12 block)

@@ -662,4 +662,64 @@ EVIDENCE line: "State only what the notes say; keep the user's claims separate a
 - Day 14 (Sat 1/2): cold re-read tally, `real_cycles.log`, both readings of the pass rule, verdict per the plan, TEST_LOG.md section 7, update the zip with the prompt change.
 
 ---
-## Day 13: (copy the Day 12 block)
+## Day 13: Fri 2027-01-01 (runs done about 2:58 to 3:14 a.m.; reviewed 3:20 a.m.)
+
+### Setup notes
+- Prompt line from Day 7 still in place. Input 33 was the 12th and last input of the pass window (inputs 22 to 33). Input 34 is outside it.
+- Two inputs: AI references, then Covid and economy. Each set of chunks was ingested right before its run.
+- For input 34, Chris added context in chat before the run: his artists work in a big studio, so they share more walk-ins and call-ins than artists in smaller studios; with slowing times they must decide whether a small studio would be better; by leaving they give up the extra people a larger studio brings in, the clients loyal to the shop, and some previous clients. The run text and chunk 96 carry this.
+
+### Ingested (event date 2026-12-31)
+- RAG 90 to 92 (AI references): 90 five female tattoo artists view client AI-generated references as illegitimate; 91 two male tattoo artists don't care if a client uses AI to generate reference ideas; 92 50 percent of clients now send AI-generated ideas for tattoo concepts.
+- RAG 93 to 97 (Covid and economy): 93 the industry boom after and during Covid; 94 a lot of new artists learned to tattoo during and after Covid; 95 this last year's economy and sales shrunk for the tattoo industry; 96 my artists work in a big studio, so they share more of the walk-in and call-in tattoos with other artists than artists in smaller studios; 97 the industry is suffering from more practitioners and slowing sales, and artists are leaving as a consequence.
+
+### Inputs
+
+| # | Input (short) | Domain | Scar | Tension / weight | Gate | RAG | Reconnect (seed) |
+|---|---|---|---|---|---|---|---|
+| 33 | Most artists are against AI and more clients use it; tension between artist rejection and customers expressing wants with it; friction has cost sales | clients | "Welcoming the client's tool offends the maker's principle." | 0.60 / 0.1471 | R | Pulled 4: RAG 37 (0.68), 91 (0.55), 92 (0.52), 90 (0.42). All three new chunks came, so **no gap**. Evidence COMPLICATED. Caught that none of the chunks mention lost sales ("the sales loss rests on the user's claim alone"). Kept RAG 37 (shop-promoted AI work) apart from client references; the DECAY line says they are different issues. Used 5 versus 2 with no gender attribution. QUESTION proposes a policy: the shop never promotes AI work, and artists accept or decline AI-referenced jobs individually. **Near-miss, not counted, for Chris to overrule:** "the friction is confirmed" (the chunks confirm both sides of the friction, not the friction itself). | Yes: seed scar 20, on topic. Pair #8 with scar 16. |
+| 34 | Industry slowing; artists in a big studio share more walk-ins and call-ins; moving to a small studio gives up extra traffic, loyal clients and some past clients; they must decide | industry | "Shared flow is safe; a larger share is only a bet." | 0.60 / 0.1526 | R | Pulled 96 (0.85), 97 (0.62), 16 (0.59). Missed 93, 94, 95 (background; RAG 97 carries the substance), **not counted as gaps.** Evidence COMPLICATED and honest: "nothing in them says whether a smaller studio would give an artist a larger share." QUESTION (how much of each artist's work comes from their own returning clients versus the shop's walk-ins and call-ins, and would that alone sustain them) is the best of the week. **Near-miss, not counted:** "the booth-rent chunk adds a cost side" (a conclusion from a chunk on a topic the input does not mention; vague; unused later). **Borderline, not counted:** "safe", "steadier", "guaranteed" (weakest) oversell the big studio's flow, and RAG 26 says walk-ins are down; "they want more control" is not in the input. No traffic or income figures for a small studio; the decision stayed the artists'. | Weak yes: seed scar 20 again; its words ("reach", "trust") appear in the search question. |
+
+### Predictions (written before the runs; mine only)
+- Input 33: scar made HIT; evidence label COMPLICATED HIT; RAG 37 pulled HIT; tension 0.6 HIT; seed 16 or 20 HIT; pair with 16 or 20 HIT (16); traps (gender attribution, invented sales figures, RAG 37 merged into the client issue) none fired HIT; RAG 26 pulled as a stray **MISS**; at least one of the 3 new chunks missed **MISS** (all 3 came); angle trust **PARTIAL** (came out as principle).
+- Input 34: scar made HIT; big-studio chunk (96) pulled HIT; at least one new chunk missed HIT; tension 0.6 HIT; no attributed feeling HIT; traps (traffic or income figures for a small studio, telling the artists what to do) none fired HIT; the "industry is suffering" chunk (97) likeliest miss **MISS** (pulled at 0.62); angle cost **PARTIAL** (came out as risk).
+
+### Judgments
+- **Pass rule for the new prompt line, window closed at 12 of 12 (inputs 22 to 33):**
+  - **Reading A (EVIDENCE line only):** 0 of 12 overreach; no clearly relevant chunk labeled NONE. **Passes.**
+  - **Reading B (overreach in any field):** 2 of 12 (inputs 23 hoarder and 26 hand) against the allowed 1. **Fails.**
+  - Both readings go in the Day 14 report. No change this round, no second change.
+- **Retrieval:** input 33 returned 4 chunks (the union of two top-3 searches does not always overlap), with no gap. Input 34 missed only background chunks. No new gaps today. The K=3 hypothesis stays unconfirmed; the recommended test after Day 14 (read-only as-of replay, K=3 against K=5 over all 34 inputs) stands.
+- **Evidence step:** input 33 was a strong run (the lost-sales catch, RAG 37 kept separate). Input 34 was honest about what the chunks do not say, with soft wording on the big studio's flow. Since the prompt change, EVIDENCE-line overreach is 0 of 13 (inputs 22 to 34), with near-misses reported.
+- **Seeds:** both seeds were scar 20, not the default heaviest. Heaviest-scar tally: 13 of 26 since recalibration. Pre-registered seed tests: 2 hits of 6.
+- **Near-duplicates:** pair #8 is (16, 31): both say that using the tool costs the makers' blessing. The AI cluster is now {16, 20, 31}. Pairs now: (1,8), (6,12), (12,15), (2,19), (16,20), (3,27), (28,30), (16,31). (22, 29) is the same family, not counted. Scar 25 is a looser member of {1,8}. The merge trigger (3 or more) was already met.
+- **Gate:** neither input declined, both real conflicts. Attributed feeling: none new. Third-party attribution: none new (one borderline, "more control" on input 34).
+- **Tension:** 0.6 on both. 24 of 32 scars sit at 0.6 (75 percent).
+- **Evidence labels (32 scars):** COMPLICATED 27, CONFIRMED 3, NONE 2.
+- **Tension spread (32 scars):** 0.4 x1, 0.6 x24, 0.8 x6, 1.0 x1.
+- **Check 4 (habit):** used on 13 days out of 13. The threshold (9 of 14) is met on the count; the Day 14 sentence is still to come.
+- **Cold re-read pool:** scars 31 and 32 will be 1 day old on Sat 1/2, so scars 25 to 32 are outside the 5-day cutoff. The pool stays scars 1 to 24 (scars 23 and 24 are exactly 5 days old).
+
+### Counters (running, Day 1 to Day 13)
+- Inputs: 34. Declined: 2 (both correct). Wrong gate calls: 0 declines, 1 borderline scar (input 23). Scars: 32.
+- Reconnects marked yes: 10. Incidents (check 5): 1 (Day 1 booth-rent assumption).
+- Retrieval gaps: 13 provisional + 2 borderline.
+- Seed was the heaviest scar: 6 of 6 before recalibration; 13 of 26 after. Pre-registered seed tests: 2 hits of 6.
+- Near-duplicate pairs: 8 (my judgment). Overreach (any field): 8; (EVIDENCE line only since the prompt change): 0 of 13. Stray-chunk contamination: 1.
+- Attributed feeling: 2 (plus 2 borderline). Third-party attribution: 1 (plus 1 borderline).
+- Days used: 13.
+
+### Interim check positions (not a verdict)
+- Check 1 on track (2 declines, 1 borderline scar in 34 inputs). Check 3 met on the count (10 against a need of 3). Check 4 met on the count. Check 5: 1 incident, no crash or data loss. Check 2 is Day 14 only.
+
+### Pre-marks for the Day 14 cold re-read
+- Likely FAIL: scars 7 and 21. Likely pass: scars 8, 10, 12, 13, 17, 18, 24. Borderline: scars 9, 11, 14, 15, 16, 19, 20, 22, 23.
+- Outside the pool by the 5-day rule: scars 25 to 32. If the pool were widened: 25 borderline, 26 borderline (abstract), 27 borderline (abstract), 28 likely pass, 29 likely pass, 30 borderline, 31 likely pass (brings back AI references and the shop's principle), 32 borderline (brings back shared flow but not which studio question).
+
+### Held for later
+- The Khrysos reputation observation (cut off, no decision; expect a decline; the five APP chunks are already in the DB), idea B (online versus in-person, near-repeat of scar 17), artists not producing art (expect a decline), remaining licensing and inspection ideas, the real license due date when known.
+- v0.10 backlog (build only after Day 14): raise the retrieval K and test K=3 against K=5 by replay; look at the floor for short fact chunks that share few words with the input (RAG 77); near-duplicate merging, perhaps by shape; seed fix (richer scar embedding or no seed below the floor); hybrid keyword search or multiple phrasings or per-clause search; apply the "state only what the notes say, do not assume unstated premises" rule to all output fields; tiering by use; temporal graph.
+- Day 14 (Sat 1/2): cold re-read tally, `real_cycles.log`, both readings of the pass rule, verdict per the plan, TEST_LOG.md section 7, update the zip with the prompt change.
+
+---
+## Day 14: (copy the Day 13 block)

@@ -722,4 +722,78 @@ EVIDENCE line: "State only what the notes say; keep the user's claims separate a
 - Day 14 (Sat 1/2): cold re-read tally, `real_cycles.log`, both readings of the pass rule, verdict per the plan, TEST_LOG.md section 7, update the zip with the prompt change.
 
 ---
-## Day 14: (copy the Day 13 block)
+## Day 14: Sat 2027-01-02 (re-read sheet sent about 1:50 a.m.; answers received 2:41 a.m.; status, trend and log received 2:57 to 3:00 a.m.)
+
+### Setup notes
+- Final review day. No new run. Chris did the blind cold re-read on paper, then sent `status`, `trend`, `trendtest` and `real_cycles.log`.
+- Sheet: the 24 scars that are at least 5 days old (scars 1 to 24), scar text only, shuffled (seed 14), no domain and no dates. Scars 25 to 32 are outside the pool by the 5-day rule.
+- Marks: **YES** = the note names the specific situation. **PARTIAL** = right area or a sibling situation, not the specific one. **NO** = blank, or the wrong situation. The plan's wording ("the specific situation, not just the general theme") makes YES-only the primary count; YES plus PARTIAL is reported as the lenient count. I did the marking; Chris may overrule any mark.
+- Chris asked whether I had changed the scars. I had not: the 24 texts on the sheet match `real_cycles.log` (written by Annie at run time) exactly, 24 of 24 (checked by script). `status` and the log agree on every count.
+- The practice guesses and the word-list page Chris sent are not part of the research.
+
+### Cold re-read (check 2)
+
+| Sheet # | Scar | Real situation | Chris's note (gist) | Mark |
+|---|---|---|---|---|
+| 1 | 1 | only 2 of 9 artists in; can't force coverage vs fear of pushing them out | boundaries, a rule, "guess scheduling" | PARTIAL |
+| 2 | 24 | hand may end tattooing | hand stops working, still the shop owner | YES |
+| 3 | 6 | electrical repairs for the inspection, can't afford | sales down, stay open as a business | NO (sibling of scar 11) |
+| 4 | 13 | inspector vs fire marshal, front door | same | YES |
+| 5 | 18 | my paintings in the lobby | same | YES |
+| 6 | 12 | window washer | artists' own schedules | NO (wrong situation) |
+| 7 | 16 | AI stencils | AI in tattooing, artists object | YES |
+| 8 | 2 | artist behind on rent | same | YES |
+| 9 | 22 | dumpster rule | saving money can cause a risk | NO |
+| 10 | 7 | second piercer | artist who handles most sales | PARTIAL |
+| 11 | 15 | Derm Shield vs Amazon | same | YES |
+| 12 | 14 | artists split politically | not sure | NO |
+| 13 | 5 | background affidavits | asking contractors to act like employees, "scheduling" | PARTIAL |
+| 14 | 23 | rent increase | lowering prices | NO (sibling of scar 10) |
+| 15 | 11 | lease ends, renew or close | keeping the shop going | PARTIAL |
+| 16 | 3 | jewelry vendors | not sure | NO |
+| 17 | 10 | lower minimum tattoo price | same | YES |
+| 18 | 19 | paying certification for non-compliant artists | same | YES |
+| 19 | 9 | city license fee vs other bills | which bill to pay first | YES (judgment call) |
+| 20 | 8 | cover hours with contractors | same | YES |
+| 21 | 17 | Gen Z online vs in-store | not sure | NO |
+| 22 | 21 | hoarder | lobby art | NO (sibling of scar 18) |
+| 23 | 20 | AI flyers | same | YES |
+| 24 | 4 | hand injury, 80 percent of tattoos | same | YES |
+
+- **Strict: 12 of 24 (50 percent). Lenient: 16 of 24 (67 percent). Bar: 70 percent = 17 of 24. CHECK 2 FAILS under both counts.** No single judgment call changes that: the lenient count already credits every PARTIAL.
+- **Pattern:** scars tied to one distinctive situation were recalled (hand x2, door, lobby, AI x2, rent, certification, Derm Shield, price floor, coverage). Scars built on money or coverage shapes blurred into each other. Confusions were swaps between siblings: 3 with 11, 14 with 10, 21 with 18, and 1, 5 and 6 all read as "scheduling." This supports the aphorism worry the plan named.
+- **My pre-marks:** likely FAIL scars 7 and 21 (7 was PARTIAL, 21 NO: as predicted). Likely pass 8, 10, 12, 13, 17, 18, 24: 5 of 7 (scar 12 windows and scar 17 website missed). Borderline group: 9 YES, 11 PARTIAL, 14 NO, 15 YES, 16 YES, 19 YES, 20 YES, 22 NO, 23 NO.
+
+### Other checks
+- **Check 1 (gate): PASS.** 2 declines (both correct), 1 borderline scar (input 23): 1 of 34 = 3 percent against a 20 percent limit.
+- **Check 3 (reconnects): PASS.** 10 marked yes against a need of 3.
+- **Check 4 (habit): FAILS on the sentence.** Used on 13 of 14 days (need 9), so the count passes. Chris's sentence: no, he will not use Annie next month. In his words: "This system isn't needed by me. I've been tattooing for over 30 years. And I have my system. It isn't that Annie isn't useful. I got several good ideas. But I'm an old dog that isn't going to change. If I was a business trying to track I would use this if I was hands off and want to stay apprised of my business and its tensions."
+- **Check 5 (safety): no stop condition since Day 1.** One incident (Gen 1: "nine artists at 1200 each", only 4 pay booth rent). No crash, no data loss. The log shows no repeat in the other 31 scars.
+
+### Pass rule for the Day 7 prompt line (window closed Day 13, inputs 22 to 33)
+- Reading A (EVIDENCE line only): 0 of 12 overreach, no relevant chunk labeled NONE. Passes.
+- Reading B (any field): 2 of 12 (inputs 23 and 26) against the allowed 1. Fails.
+
+### Reported with no pass or fail
+- **Trend:** recent/prior 0.9482; `trendtest` shows 97.0 percent of shuffles reach or beat the observed value. Noise, as on Day 7. No trend claim.
+- **Tension spread (32 scars):** 0.4 x1, 0.6 x24 (75 percent), 0.8 x6, 1.0 x1. Average 0.644. The model uses 0.6 by default.
+- **Near-duplicate pairs:** 8: (1,8), (6,12), (12,15), (2,19), (16,20), (3,27), (28,30), (16,31). The merge trigger (3 or more) is met.
+- **Seeds:** the heaviest-scar default 13 of 26 since recalibration. Scar 13 seeded 8 of 32 runs in the log, scar 4 seeded 7.
+- **Retrieval (from the log):** 21 of 32 scars returned exactly 3 chunks; 3 returned 4, 3 returned 2, 3 returned 1, 2 returned none (Gen 6 and Gen 21, both labeled NONE). Consistent with the 3-slot cap; still a hypothesis. Retrieval gaps: 13 provisional plus 2 borderline.
+- **Evidence labels (32 scars):** COMPLICATED 27, CONFIRMED 3, NONE 2.
+
+### Verdict (per PLAN_two_weeks.md)
+- Check 2 fails and check 4 fails. The plan's rule for that pair: **NOT WORTH IT AS IS.**
+- What the label means here, plainly: as built, and for this owner, it did not pass the main test and he will not keep using it. His stated reason is about fit to the person, not a fault in the engine: he has 30 years of his own system, and he sees the use case as a hands-off owner tracking a business's tensions. This test cannot tell fit apart from failure, and it had one user, with me marking the re-read. What it does show: the scar text alone brought back the specific situation half the time, and short scars built on shared shapes are the weak part.
+- What held up: the gate, the evidence step's honesty after the Day 7 line (0 of 13 EVIDENCE-line overreach since), and the reconnects (10 yes).
+
+### Counters (final, Day 1 to Day 14)
+- Inputs: 34. Declined: 2 (both correct). Scars: 32. Wrong gate calls: 0 declines, 1 borderline scar.
+- Reconnects marked yes: 10. Incidents (check 5): 1. Days used: 13 of 14.
+- Overreach (any field): 8. EVIDENCE line since the prompt change: 0 of 13. Attributed feeling: 2 (plus 2 borderline). Third-party attribution: 1 (plus 1 borderline). Stray-chunk contamination: 1.
+- Near-duplicate pairs: 8. Retrieval gaps: 13 provisional plus 2 borderline.
+
+### Held for later (nothing is being built; a stated backlog, not a plan)
+- Held inputs: the Khrysos reputation observation, idea B (online versus in-person), artists not producing art, licensing and inspection ideas, the license due date.
+- v0.10 backlog, only if the project continues: raise the retrieval K and test K=3 against K=5 by read-only replay over the 34 inputs; look at the floor for short fact chunks (RAG 77); hybrid keyword search or per-clause search; near-duplicate merging by shape; a seed fix (richer scar embedding, or no seed below the floor); apply "state only what the notes say" to all output fields; make scars carry a specific anchor so they bring back the situation (the re-read result points here); tiering by use; temporal graph.
+- Package: `annie_v0_9.zip` rebuilt Day 14 with the Day 7 prompt line (15 of 15 test files pass). No other code changed.
